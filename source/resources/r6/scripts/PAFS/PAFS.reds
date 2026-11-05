@@ -35,6 +35,12 @@ public enum PAFSRAMDistribution {
     AllVendors = 2
 }
 
+public enum PAFSFoodDistribution {
+    FoodVendorsOnly = 0,
+    FoodAndMedical = 1,
+    AllVendors = 2
+}
+
 public class PAFSSettings extends ScriptableSystem {
     // -------------------------------------------------------------
     // Category 1: Quick Presets
@@ -196,8 +202,18 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.category", "Item Availability")
     @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Permanent Health Food")
-    @runtimeProperty("ModSettings.description", "Stock Permanent Health Food (+7 Max Health) at diners and food stalls.")
-    public let enableHealthFood: Bool = false;
+    @runtimeProperty("ModSettings.description", "Stock Permanent Health Food (+7 Max Health) in shops.")
+    public let enableHealthFood: Bool = true;
+
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Item Availability")
+    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.displayName", "Health Food Distribution")
+    @runtimeProperty("ModSettings.description", "Food Vendors Only: Diners, bars, food kiosks, and street food stalls. | Food & Medical: Food stalls and Medical / Pharma clinics. | All Enabled: All merchant categories enabled in Category 5.")
+    @runtimeProperty("ModSettings.displayValues.FoodVendorsOnly", "Food Vendors Only (Recommended)")
+    @runtimeProperty("ModSettings.displayValues.FoodAndMedical", "Food Vendors & Medical Clinics")
+    @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
+    public let foodDistribution: PAFSFoodDistribution = PAFSFoodDistribution.FoodVendorsOnly;
 
     // -------------------------------------------------------------
     // Category 4: Skill Progression Shards
@@ -274,7 +290,7 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.category.order", "5")
     @runtimeProperty("ModSettings.displayName", "Food & Bars")
     @runtimeProperty("ModSettings.description", "Diners, street noodles, and nightlife bars (e.g. Afterlife, El Coyote Cojo).")
-    public let enableFood: Bool = false;
+    public let enableFood: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Vendor Availability")
@@ -506,6 +522,42 @@ public class PAFSSettings extends ScriptableSystem {
         return this.IsVendorTypeEnabled(type);
     }
 
+    public func IsPerkShardVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
+        if !this.enablePerkShards {
+            return false;
+        }
+        if !this.IsVendorRecordEnabled(vendorID, vendorType) {
+            return false;
+        }
+        // Exclude food/drink stalls and pharmacies from stocking neural progression perk shards
+        if Equals(vendorType, gamedataVendorType.Food) ||
+           Equals(vendorType, gamedataVendorType.Drinks) ||
+           Equals(vendorType, gamedataVendorType.GrilledFood) ||
+           Equals(vendorType, gamedataVendorType.PackedFood) ||
+           Equals(vendorType, gamedataVendorType.Medical) {
+            return false;
+        }
+        return true;
+    }
+
+    public func IsAttributeShardVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
+        if !this.enableAttributeShards {
+            return false;
+        }
+        if !this.IsVendorRecordEnabled(vendorID, vendorType) {
+            return false;
+        }
+        // Exclude food/drink stalls and pharmacies from stocking neural progression attribute shards
+        if Equals(vendorType, gamedataVendorType.Food) ||
+           Equals(vendorType, gamedataVendorType.Drinks) ||
+           Equals(vendorType, gamedataVendorType.GrilledFood) ||
+           Equals(vendorType, gamedataVendorType.PackedFood) ||
+           Equals(vendorType, gamedataVendorType.Medical) {
+            return false;
+        }
+        return true;
+    }
+
     public func IsCWCapacityVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType, gi: GameInstance) -> Bool {
         if !this.enableCWCapacityShards {
             return false;
@@ -561,6 +613,37 @@ public class PAFSSettings extends ScriptableSystem {
         }
         // Default: Netrunners & Skill Trainers Only (includes Michal Kiciński)
         return (PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && this.enableNetrunners;
+    }
+
+    public func IsHealthFoodVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType, gi: GameInstance) -> Bool {
+        if !this.enableHealthFood {
+            return false;
+        }
+
+        let vendorEnabled: Bool = this.IsVendorRecordEnabled(vendorID, vendorType);
+        if !vendorEnabled {
+            return false;
+        }
+
+        if Equals(this.foodDistribution, PAFSFoodDistribution.AllVendors) {
+            return true;
+        }
+
+        let isFoodVendor: Bool = Equals(vendorType, gamedataVendorType.Food) ||
+                                 Equals(vendorType, gamedataVendorType.Drinks) ||
+                                 Equals(vendorType, gamedataVendorType.GrilledFood) ||
+                                 Equals(vendorType, gamedataVendorType.PackedFood);
+
+        if Equals(this.foodDistribution, PAFSFoodDistribution.FoodVendorsOnly) {
+            return isFoodVendor;
+        }
+
+        if Equals(this.foodDistribution, PAFSFoodDistribution.FoodAndMedical) {
+            let isMedical: Bool = Equals(vendorType, gamedataVendorType.Medical);
+            return isFoodVendor || isMedical;
+        }
+
+        return false;
     }
 
     public func IsSkillShardVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType, skillProf: gamedataProficiencyType, gi: GameInstance) -> Bool {
@@ -884,9 +967,9 @@ private func EnsurePAFSStock(settings: ref<PAFSSettings>) -> Void {
     let netTDB: TweakDBID = settings.GetActiveSkillShardTDB(gamedataProficiencyType.IntelligenceSkill);
     let headTDB: TweakDBID = settings.GetActiveSkillShardTDB(gamedataProficiencyType.CoolSkill);
 
-    let allowPerk: Bool = vendorEnabled && settings.enablePerkShards;
-    let allowAttr: Bool = vendorEnabled && settings.enableAttributeShards;
-    let allowFood: Bool = vendorEnabled && settings.enableHealthFood;
+    let allowPerk: Bool = settings.IsPerkShardVendorAllowed(vendorID, vendorType);
+    let allowAttr: Bool = settings.IsAttributeShardVendorAllowed(vendorID, vendorType);
+    let allowFood: Bool = settings.IsHealthFoodVendorAllowed(vendorID, vendorType, this.m_gameInstance);
     let allowCW: Bool = settings.IsCWCapacityVendorAllowed(vendorID, vendorType, this.m_gameInstance);
     let allowRAM: Bool = settings.IsRAMShardVendorAllowed(vendorID, vendorType, this.m_gameInstance);
     let allowSolo: Bool = settings.IsSkillShardVendorAllowed(vendorID, vendorType, gamedataProficiencyType.StrengthSkill, this.m_gameInstance);
@@ -965,9 +1048,9 @@ public func GetItemsForSale(checkPlayerCanBuy: Bool) -> array<SItemStack> {
     let vendorID: TweakDBID = this.GetVendorTweakID();
     let vendorType: gamedataVendorType = this.GetVendorType();
     let vendorEnabled: Bool = settings.IsVendorRecordEnabled(vendorID, vendorType);
-    let allowPerk: Bool = vendorEnabled && settings.enablePerkShards;
-    let allowAttr: Bool = vendorEnabled && settings.enableAttributeShards;
-    let allowFood: Bool = vendorEnabled && settings.enableHealthFood;
+    let allowPerk: Bool = settings.IsPerkShardVendorAllowed(vendorID, vendorType);
+    let allowAttr: Bool = settings.IsAttributeShardVendorAllowed(vendorID, vendorType);
+    let allowFood: Bool = settings.IsHealthFoodVendorAllowed(vendorID, vendorType, this.m_gameInstance);
     let allowCW: Bool = settings.IsCWCapacityVendorAllowed(vendorID, vendorType, this.m_gameInstance);
     let allowRAM: Bool = settings.IsRAMShardVendorAllowed(vendorID, vendorType, this.m_gameInstance);
     let allowSolo: Bool = settings.IsSkillShardVendorAllowed(vendorID, vendorType, gamedataProficiencyType.StrengthSkill, this.m_gameInstance);
