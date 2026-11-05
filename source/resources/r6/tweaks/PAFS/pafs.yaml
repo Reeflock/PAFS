@@ -75,6 +75,29 @@ Items.PAFS_CyberwareCapacityShard:
     - DontShowLooted
     - LargeSkillbook
 
+# 6. Custom Cyberware RAM Shard
+Items.PAFS_RAMShard:
+  $base: Items.CWCapacityPermaReward_Legendary
+  isSingleInstance: True
+  quality: Quality.Legendary
+  iconPath: cw_frontalcortex_fastaccessmemory
+  displayName: LocKey#40779
+  localizedDescription: LocKey#40780
+  OnEquip: []
+  OnAttach: []
+  OnLooted: []
+  objectActions: []
+  effectors: []
+  statModifiers: []
+  statModifierGroups: []
+  tags:
+    - Preload
+    - Consumable
+    - skillbook
+    - SkipActivityLogOnRemove
+    - DontShowLooted
+    - LargeSkillbook
+
 # 6. Custom Skill Progression Shards
 # -------------------------------------------------------------
 # Base Templates
@@ -309,6 +332,11 @@ Vendors.PAFS_VendorItem_CWCapacityShard:
   item: Items.PAFS_CyberwareCapacityShard
   quantity: [ Vendors.PAFS_StockModifier ]
 
+Vendors.PAFS_VendorItem_RAMShard:
+  $type: VendorItem
+  item: Items.PAFS_RAMShard
+  quantity: [ Vendors.PAFS_StockModifier ]
+
 Vendors.PAFS_VendorItem_SoloShard:
   $type: VendorItem
   item: Items.PAFS_SoloShard_T2
@@ -343,6 +371,7 @@ Vendors.wat_lch_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -355,6 +384,7 @@ Vendors.wat_kab_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -367,6 +397,7 @@ Vendors.wat_kab_gunsmith_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -379,6 +410,7 @@ Vendors.wat_nid_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -391,6 +423,7 @@ Vendors.wbr_jpn_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -403,6 +436,7 @@ Vendors.cct_dtn_guns_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -415,6 +449,7 @@ Vendors.hey_spr_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -427,6 +462,7 @@ Vendors.hey_gle_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -439,6 +475,7 @@ Vendors.hey_rey_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -451,6 +488,7 @@ Vendors.std_arr_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -463,6 +501,7 @@ Vendors.std_rcr_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -475,6 +514,7 @@ Vendors.pac_wwd_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -487,6 +527,7 @@ Vendors.bls_ina_se1_gunsmith_01a:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -499,6 +540,7 @@ Vendors.bls_ina_se1_gunsmith_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -511,6 +553,7 @@ Vendors.bls_ina_se5_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -526,6 +569,7 @@ Vendors.wat_lch_ripperdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -538,6 +582,7 @@ Vendors.wat_kab_ripperdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -550,6 +595,7 @@ Vendors.wat_kab_ripperdoc_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -562,6 +608,7 @@ Vendors.wat_kab_ripperdoc_03:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -574,6 +621,7 @@ Vendors.wat_nid_ripperdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -586,6 +634,7 @@ Vendors.wbr_jpn_ripperdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -598,6 +647,7 @@ Vendors.wbr_jpn_ripperdoc_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -610,6 +660,7 @@ Vendors.wbr_hil_ripdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -622,6 +673,7 @@ Vendors.cct_dtn_ripdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -634,6 +686,7 @@ Vendors.hey_spr_ripperdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -646,6 +699,7 @@ Vendors.std_arr_ripperdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -658,6 +712,7 @@ Vendors.std_rcr_ripperdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -670,6 +725,7 @@ Vendors.pac_wwd_ripperdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -682,6 +738,7 @@ Vendors.bls_ina_se1_ripperdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -694,6 +751,7 @@ Vendors.bls_ina_se1_ripperdoc_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -709,6 +767,7 @@ Vendors.wat_kab_netrunner_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -721,6 +780,7 @@ Vendors.wat_lch_netrunner_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -733,6 +793,7 @@ Vendors.wbr_jpn_netrunner_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -745,6 +806,7 @@ Vendors.wbr_jpn_netrunner_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -757,6 +819,7 @@ Vendors.hey_rey_netrunner_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -769,6 +832,7 @@ Vendors.pac_cvi_techstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -781,6 +845,7 @@ Vendors.NetrunnerTrainer:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -793,6 +858,7 @@ Vendors.MeleeTrainer:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -805,6 +871,7 @@ Vendors.wat_lch_melee_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -817,6 +884,7 @@ Vendors.wat_lch_melee_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -832,6 +900,7 @@ Vendors.wat_kab_junkshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -844,6 +913,7 @@ Vendors.wbr_jpn_junkshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -856,6 +926,7 @@ Vendors.wbr_jpn_junkshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -868,6 +939,7 @@ Vendors.wbr_jpn_junkshop_03:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -880,6 +952,7 @@ Vendors.hey_spr_junkshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -892,6 +965,7 @@ Vendors.hey_gle_junkshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -904,6 +978,7 @@ Vendors.hey_rey_junkshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -916,6 +991,7 @@ Vendors.bls_ina_se1_junkshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -928,6 +1004,7 @@ Vendors.bls_ina_se1_junkshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -940,6 +1017,7 @@ Vendors.bls_ina_se5_junkshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -955,6 +1033,7 @@ Vendors.wat_lch_medicstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -967,6 +1046,7 @@ Vendors.wat_kab_medicstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -979,6 +1059,7 @@ Vendors.wat_nid_medicstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -991,6 +1072,7 @@ Vendors.wat_nid_medicstore_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1003,6 +1085,7 @@ Vendors.wbr_jpn_medicstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1015,6 +1098,7 @@ Vendors.wbr_jpn_medicstore_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1027,6 +1111,7 @@ Vendors.wbr_jpn_medicstore_03:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1039,6 +1124,7 @@ Vendors.wbr_nok_medic_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1051,6 +1137,7 @@ Vendors.cct_dtn_medic_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1063,6 +1150,7 @@ Vendors.cct_cpz_medic_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1075,6 +1163,7 @@ Vendors.hey_spr_medicstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1087,6 +1176,7 @@ Vendors.std_arr_medicstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1099,6 +1189,7 @@ Vendors.std_rcr_medicstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1111,6 +1202,7 @@ Vendors.pac_cvi_medicstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1123,6 +1215,7 @@ Vendors.bls_ina_se1_medicstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1138,6 +1231,7 @@ Vendors.wat_lch_clothingshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1150,6 +1244,7 @@ Vendors.wat_kab_clothingshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1162,6 +1257,7 @@ Vendors.wat_nid_clothingshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1174,6 +1270,7 @@ Vendors.wbr_jpn_clothingshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1186,6 +1283,7 @@ Vendors.wbr_jpn_clothingshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1198,6 +1296,7 @@ Vendors.wbr_hil_clothingshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1210,6 +1309,7 @@ Vendors.cct_dtn_cloth_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1222,6 +1322,7 @@ Vendors.cct_cpz_cloth_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1234,6 +1335,7 @@ Vendors.hey_spr_clothingshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1246,6 +1348,7 @@ Vendors.std_arr_clothingshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1258,6 +1361,7 @@ Vendors.std_rcr_clothingshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1270,6 +1374,7 @@ Vendors.pac_cvi_clothingshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1282,6 +1387,7 @@ Vendors.pac_wwd_clothingshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1294,6 +1400,7 @@ Vendors.bls_ina_se1_clothingshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1309,6 +1416,7 @@ Vendors.wat_nid_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1321,6 +1429,7 @@ Vendors.bls_ina_se1_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1333,6 +1442,7 @@ Vendors.bls_ina_se1_foodshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1345,6 +1455,7 @@ Vendors.bls_ina_se1_foodshop_03:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1357,6 +1468,7 @@ Vendors.bls_ina_se5_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1374,6 +1486,7 @@ Vendors.cz_stadium_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1387,6 +1500,7 @@ Vendors.cz_con_gunsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1400,6 +1514,7 @@ Vendors.cz_stadium_ripperdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1413,6 +1528,7 @@ Vendors.cz_con_ripdoc_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1426,6 +1542,7 @@ Vendors.cz_monument_ripperdoc_anderson:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1439,6 +1556,7 @@ Vendors.cz_monument_ripperdoc_farida:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1452,6 +1570,7 @@ Vendors.cz_stadium_netrunner_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1465,6 +1584,7 @@ Vendors.cz_con_netrunner_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1478,6 +1598,7 @@ Vendors.cz_stadium_clothing_001:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1491,6 +1612,7 @@ Vendors.cz_con_clothingshop_001:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1504,6 +1626,7 @@ Vendors.cz_stadium_junk_01_michal_k:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1517,6 +1640,7 @@ Vendors.cz_stadium_junk_01_marcin_i:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1530,6 +1654,7 @@ Vendors.cz_con_junkshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1543,6 +1668,7 @@ Vendors.cz_stadium_medic_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1556,6 +1682,7 @@ Vendors.cz_con_medic_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1569,6 +1696,7 @@ Vendors.nw4_spaceport_medic_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1582,6 +1710,7 @@ Vendors.cz_stadium_food_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1595,6 +1724,7 @@ Vendors.cz_stadium_food_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1608,6 +1738,7 @@ Vendors.cz_stadium_food_03:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1621,6 +1752,7 @@ Vendors.cz_monument_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1634,6 +1766,7 @@ Vendors.cz_con_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1651,6 +1784,7 @@ Vendors.wat_northside_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1664,6 +1798,7 @@ Vendors.wat_waterfront_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1677,6 +1812,7 @@ Vendors.wat_little_china_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1690,6 +1826,7 @@ Vendors.wat_kabuki_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1703,6 +1840,7 @@ Vendors.wes_japan_town_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1716,6 +1854,7 @@ Vendors.cc_downtown_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1729,6 +1868,7 @@ Vendors.heywood_springs_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1742,6 +1882,7 @@ Vendors.heywood_glen_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1755,6 +1896,7 @@ Vendors.heywood_del_rey_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1768,6 +1910,7 @@ Vendors.santo_domingo_arroyo_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1781,6 +1924,7 @@ Vendors.santo_domingo_rancho_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1794,6 +1938,7 @@ Vendors.pacific_west_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1807,6 +1952,7 @@ Vendors.pacific_west_armorsmith_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1820,6 +1966,7 @@ Vendors.pacific_view_armorsmith_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1837,6 +1984,7 @@ Vendors.wat_lch_cyberware_store_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1850,6 +1998,7 @@ Vendors.wat_nid_cyberware_store_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1863,6 +2012,7 @@ Vendors.wbr_jpn_cyberware_store_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1876,6 +2026,7 @@ Vendors.wbr_nok_cyberware_store_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1889,6 +2040,7 @@ Vendors.wbr_hil_cyberware_store_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1902,6 +2054,7 @@ Vendors.cct_dtn_cyber_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1915,6 +2068,7 @@ Vendors.hey_gle_cyberware_store_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1928,6 +2082,7 @@ Vendors.hey_rey_cyberware_store_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1941,6 +2096,7 @@ Vendors.std_arr_cyberware_store_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1954,6 +2110,7 @@ Vendors.std_rcr_cyberware_store_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1967,6 +2124,7 @@ Vendors.pac_cvi_cyberware_store_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1980,6 +2138,7 @@ Vendors.pac_wwd_cyberware_store_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -1993,6 +2152,7 @@ Vendors.bls_ina_se5_cyberware_store_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2010,6 +2170,7 @@ Vendors.wbr_jpn_melee_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2023,6 +2184,7 @@ Vendors.std_arr_melee_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2036,6 +2198,7 @@ Vendors.pac_cvi_melee_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2049,6 +2212,7 @@ Vendors.pac_wwd_melee_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2062,6 +2226,7 @@ Vendors.bls_ina_se5_melee_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2079,6 +2244,7 @@ Vendors.wat_kab_techstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2092,6 +2258,7 @@ Vendors.wbr_jpn_techstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2105,6 +2272,7 @@ Vendors.std_arr_techstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2118,6 +2286,7 @@ Vendors.std_rcr_techstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2135,6 +2304,7 @@ Vendors.wat_awf_foodstore_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2148,6 +2318,7 @@ Vendors.wat_kab_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2161,6 +2332,7 @@ Vendors.wat_kab_foodshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2174,6 +2346,7 @@ Vendors.wat_kab_foodshop_03:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2187,6 +2360,7 @@ Vendors.wat_kab_foodshop_04:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2200,6 +2374,7 @@ Vendors.wat_lch_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2213,6 +2388,7 @@ Vendors.wat_lch_foodshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2226,6 +2402,7 @@ Vendors.wat_lch_foodshop_03:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2239,6 +2416,7 @@ Vendors.wat_nid_foodshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2252,6 +2430,7 @@ Vendors.wbr_hil_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2265,6 +2444,7 @@ Vendors.wbr_hil_foodshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2278,6 +2458,7 @@ Vendors.wbr_jpn_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2291,6 +2472,7 @@ Vendors.wbr_jpn_foodshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2304,6 +2486,7 @@ Vendors.wbr_jpn_foodshop_03:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2317,6 +2500,7 @@ Vendors.wbr_jpn_foodshop_04:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2330,6 +2514,7 @@ Vendors.wbr_jpn_foodshop_05:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2343,6 +2528,7 @@ Vendors.wbr_jpn_jig_bar_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2356,6 +2542,7 @@ Vendors.wbr_nok_foodshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2369,6 +2556,7 @@ Vendors.cct_cpz_food_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2382,6 +2570,7 @@ Vendors.cct_cpz_food_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2395,6 +2584,7 @@ Vendors.cct_dtn_food_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2408,6 +2598,7 @@ Vendors.cct_dtn_food_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2421,6 +2612,7 @@ Vendors.hey_gle_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2434,6 +2626,7 @@ Vendors.hey_gle_foodshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2447,6 +2640,7 @@ Vendors.hey_rey_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2460,6 +2654,7 @@ Vendors.hey_rey_foodshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2473,6 +2668,7 @@ Vendors.hey_rey_foodshop_03:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2486,6 +2682,7 @@ Vendors.hey_rey_foodshop_04:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2499,6 +2696,7 @@ Vendors.hey_spr_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2512,6 +2710,7 @@ Vendors.std_arr_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2525,6 +2724,7 @@ Vendors.std_arr_foodshop_02:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2538,6 +2738,7 @@ Vendors.std_arr_foodshop_03:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2551,6 +2752,7 @@ Vendors.std_arr_foodshop_04:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2564,6 +2766,7 @@ Vendors.std_rcr_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2577,6 +2780,7 @@ Vendors.pac_cvi_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2590,6 +2794,7 @@ Vendors.aip_foodshop_01:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2607,6 +2812,7 @@ Vendors.Kiosk:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2620,6 +2826,7 @@ Vendors.Kiosk_EP1:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2633,6 +2840,7 @@ Vendors.Market:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2646,6 +2854,7 @@ Vendors.Market_EP1:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2659,6 +2868,7 @@ Vendors.Grilled_Food:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2672,6 +2882,7 @@ Vendors.Grilled_Food_EP1:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2685,6 +2896,7 @@ Vendors.Chinese_Food:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2698,6 +2910,7 @@ Vendors.Chinese_Food_EP1:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2711,6 +2924,7 @@ Vendors.Packed_Food:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2724,6 +2938,7 @@ Vendors.Packed_Food_EP1:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2737,6 +2952,7 @@ Vendors.Drinks:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2750,6 +2966,7 @@ Vendors.Drinks_EP1:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2763,6 +2980,7 @@ Vendors.Clothes:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2776,6 +2994,7 @@ Vendors.Clothes_EP1:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2789,6 +3008,7 @@ Vendors.Tech_Junk:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard
@@ -2802,6 +3022,7 @@ Vendors.Tech_Junk_EP1:
     - !append Vendors.PAFS_VendorItem_AttributeShard
     - !append Vendors.PAFS_VendorItem_HealthFood
     - !append Vendors.PAFS_VendorItem_CWCapacityShard
+    - !append Vendors.PAFS_VendorItem_RAMShard
     - !append Vendors.PAFS_VendorItem_SoloShard
     - !append Vendors.PAFS_VendorItem_ShinobiShard
     - !append Vendors.PAFS_VendorItem_EngineerShard

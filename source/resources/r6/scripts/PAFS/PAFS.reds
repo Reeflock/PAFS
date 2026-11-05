@@ -29,6 +29,18 @@ public enum PAFSSkillDistribution {
     AllVendors = 2
 }
 
+public enum PAFSRAMDistribution {
+    NetrunnersOnly = 0,
+    RipperdocsAndNetrunners = 1,
+    AllVendors = 2
+}
+
+public enum PAFSFoodDistribution {
+    FoodVendorsOnly = 0,
+    FoodAndMedical = 1,
+    AllVendors = 2
+}
+
 public class PAFSSettings extends ScriptableSystem {
     // -------------------------------------------------------------
     // Category 1: Quick Presets
@@ -97,6 +109,15 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.max", "100000")
     public let healthFoodPrice: Int32 = 10000;
 
+    @runtimeProperty("ModSettings.category", "Advanced Prices")
+    @runtimeProperty("ModSettings.category.order", "2")
+    @runtimeProperty("ModSettings.displayName", "RAM Shard Price")
+    @runtimeProperty("ModSettings.description", "Price in E$ for Cyberware RAM Shard (+1 Max RAM). (Custom preset only)")
+    @runtimeProperty("ModSettings.step", "1000")
+    @runtimeProperty("ModSettings.min", "0")
+    @runtimeProperty("ModSettings.max", "150000")
+    public let ramShardPrice: Int32 = 35000;
+
     // -------------------------------------------------------------
     // Category 3: Item Availability
     // -------------------------------------------------------------
@@ -143,9 +164,56 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
     @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.displayName", "Cyberware RAM Shards")
+    @runtimeProperty("ModSettings.description", "Stock Cyberware RAM shards (+1 Max RAM) in shops. Stops selling when cap is reached.")
+    public let enableRAMShards: Bool = true;
+
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Item Availability")
+    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.displayName", "RAM Shard Distribution")
+    @runtimeProperty("ModSettings.description", "Netrunners Only: Netrunner shops & Dogtown Stadium. | Netrunners & Ripperdocs: Netrunner shops and Ripperdocs. | All Enabled: All merchant categories enabled in Category 5.")
+    @runtimeProperty("ModSettings.displayValues.NetrunnersOnly", "Netrunners Only (Recommended)")
+    @runtimeProperty("ModSettings.displayValues.RipperdocsAndNetrunners", "Netrunners & Ripperdocs")
+    @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
+    public let ramDistribution: PAFSRAMDistribution = PAFSRAMDistribution.NetrunnersOnly;
+
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Item Availability")
+    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.displayName", "RAM Bonus per Shard")
+    @runtimeProperty("ModSettings.description", "Amount of Max RAM granted per shard consumed (Default: 1).")
+    @runtimeProperty("ModSettings.step", "1")
+    @runtimeProperty("ModSettings.min", "1")
+    @runtimeProperty("ModSettings.max", "4")
+    public let ramBonus: Int32 = 1;
+
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Item Availability")
+    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.displayName", "RAM Hard-Cap")
+    @runtimeProperty("ModSettings.description", "Maximum RAM limit. Vendors stop stocking shards once V reaches this cap (Default: 50).")
+    @runtimeProperty("ModSettings.step", "1")
+    @runtimeProperty("ModSettings.min", "30")
+    @runtimeProperty("ModSettings.max", "64")
+    public let ramCap: Int32 = 50;
+
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Item Availability")
+    @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Permanent Health Food")
-    @runtimeProperty("ModSettings.description", "Stock Permanent Health Food (+7 Max Health) at diners and food stalls.")
-    public let enableHealthFood: Bool = false;
+    @runtimeProperty("ModSettings.description", "Stock Permanent Health Food (+7 Max Health) in shops.")
+    public let enableHealthFood: Bool = true;
+
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Item Availability")
+    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.displayName", "Health Food Distribution")
+    @runtimeProperty("ModSettings.description", "Food Vendors Only: Diners, bars, food kiosks, and street food stalls. | Food & Medical: Food stalls and Medical / Pharma clinics. | All Enabled: All merchant categories enabled in Category 5.")
+    @runtimeProperty("ModSettings.displayValues.FoodVendorsOnly", "Food Vendors Only (Recommended)")
+    @runtimeProperty("ModSettings.displayValues.FoodAndMedical", "Food Vendors & Medical Clinics")
+    @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
+    public let foodDistribution: PAFSFoodDistribution = PAFSFoodDistribution.FoodVendorsOnly;
 
     // -------------------------------------------------------------
     // Category 4: Skill Progression Shards
@@ -222,7 +290,7 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.category.order", "5")
     @runtimeProperty("ModSettings.displayName", "Food & Bars")
     @runtimeProperty("ModSettings.description", "Diners, street noodles, and nightlife bars (e.g. Afterlife, El Coyote Cojo).")
-    public let enableFood: Bool = false;
+    public let enableFood: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Vendor Availability")
@@ -293,6 +361,22 @@ public class PAFSSettings extends ScriptableSystem {
             return this.healthFoodPrice;
         }
         return 10000;
+    }
+
+    public func GetRAMShardPrice() -> Int32 {
+        if Equals(this.pricePreset, PAFSPricePreset.Casual) {
+            return 8000;
+        }
+        if Equals(this.pricePreset, PAFSPricePreset.Balanced) {
+            return 35000;
+        }
+        if Equals(this.pricePreset, PAFSPricePreset.Expensive) {
+            return 75000;
+        }
+        if Equals(this.pricePreset, PAFSPricePreset.Custom) {
+            return this.ramShardPrice;
+        }
+        return 35000;
     }
 
     public func GetSkillShardXP() -> Int32 {
@@ -438,6 +522,42 @@ public class PAFSSettings extends ScriptableSystem {
         return this.IsVendorTypeEnabled(type);
     }
 
+    public func IsPerkShardVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
+        if !this.enablePerkShards {
+            return false;
+        }
+        if !this.IsVendorRecordEnabled(vendorID, vendorType) {
+            return false;
+        }
+        // Exclude food/drink stalls and pharmacies from stocking neural progression perk shards
+        if Equals(vendorType, gamedataVendorType.Food) ||
+           Equals(vendorType, gamedataVendorType.Drinks) ||
+           Equals(vendorType, gamedataVendorType.GrilledFood) ||
+           Equals(vendorType, gamedataVendorType.PackedFood) ||
+           Equals(vendorType, gamedataVendorType.Medical) {
+            return false;
+        }
+        return true;
+    }
+
+    public func IsAttributeShardVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
+        if !this.enableAttributeShards {
+            return false;
+        }
+        if !this.IsVendorRecordEnabled(vendorID, vendorType) {
+            return false;
+        }
+        // Exclude food/drink stalls and pharmacies from stocking neural progression attribute shards
+        if Equals(vendorType, gamedataVendorType.Food) ||
+           Equals(vendorType, gamedataVendorType.Drinks) ||
+           Equals(vendorType, gamedataVendorType.GrilledFood) ||
+           Equals(vendorType, gamedataVendorType.PackedFood) ||
+           Equals(vendorType, gamedataVendorType.Medical) {
+            return false;
+        }
+        return true;
+    }
+
     public func IsCWCapacityVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType, gi: GameInstance) -> Bool {
         if !this.enableCWCapacityShards {
             return false;
@@ -462,6 +582,67 @@ public class PAFSSettings extends ScriptableSystem {
         if Equals(vendorType, gamedataVendorType.RipperDoc) || vendorID == t"Vendors.cz_stadium_junk_01_michal_k" {
             return true;
         }
+        return false;
+    }
+
+    public func IsRAMShardVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType, gi: GameInstance) -> Bool {
+        if !this.enableRAMShards {
+            return false;
+        }
+        let player: ref<PlayerPuppet> = GetPlayer(gi);
+        if IsDefined(player) {
+            let statsSys: ref<StatsSystem> = GameInstance.GetStatsSystem(gi);
+            if IsDefined(statsSys) {
+                let currentRAM: Float = statsSys.GetStatValue(Cast<StatsObjectID>(player.GetEntityID()), gamedataStatType.Memory);
+                if currentRAM >= Cast<Float>(this.ramCap) {
+                    return false; // Hard cap reached: Stop selling RAM Shards!
+                }
+            }
+        }
+        let vendorEnabled: Bool = this.IsVendorRecordEnabled(vendorID, vendorType);
+        if !vendorEnabled {
+            return false;
+        }
+        if Equals(this.ramDistribution, PAFSRAMDistribution.AllVendors) {
+            return true;
+        }
+        if Equals(this.ramDistribution, PAFSRAMDistribution.RipperdocsAndNetrunners) {
+            let isNet: Bool = (PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && this.enableNetrunners;
+            let isRip: Bool = (Equals(vendorType, gamedataVendorType.RipperDoc) || vendorID == t"Vendors.cz_stadium_junk_01_michal_k") && this.enableRipperdocs;
+            return isNet || isRip;
+        }
+        // Default: Netrunners & Skill Trainers Only (includes Michal Kiciński)
+        return (PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && this.enableNetrunners;
+    }
+
+    public func IsHealthFoodVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType, gi: GameInstance) -> Bool {
+        if !this.enableHealthFood {
+            return false;
+        }
+
+        let vendorEnabled: Bool = this.IsVendorRecordEnabled(vendorID, vendorType);
+        if !vendorEnabled {
+            return false;
+        }
+
+        if Equals(this.foodDistribution, PAFSFoodDistribution.AllVendors) {
+            return true;
+        }
+
+        let isFoodVendor: Bool = Equals(vendorType, gamedataVendorType.Food) ||
+                                 Equals(vendorType, gamedataVendorType.Drinks) ||
+                                 Equals(vendorType, gamedataVendorType.GrilledFood) ||
+                                 Equals(vendorType, gamedataVendorType.PackedFood);
+
+        if Equals(this.foodDistribution, PAFSFoodDistribution.FoodVendorsOnly) {
+            return isFoodVendor;
+        }
+
+        if Equals(this.foodDistribution, PAFSFoodDistribution.FoodAndMedical) {
+            let isMedical: Bool = Equals(vendorType, gamedataVendorType.Medical);
+            return isFoodVendor || isMedical;
+        }
+
         return false;
     }
 
@@ -779,16 +960,18 @@ private func EnsurePAFSStock(settings: ref<PAFSSettings>) -> Void {
     let attrTDB: TweakDBID = t"Items.PAFS_AttributeShard";
     let foodTDB: TweakDBID = t"Items.PAFS_HealthFood";
     let cwTDB: TweakDBID = t"Items.PAFS_CyberwareCapacityShard";
+    let ramTDB: TweakDBID = t"Items.PAFS_RAMShard";
     let soloTDB: TweakDBID = settings.GetActiveSkillShardTDB(gamedataProficiencyType.StrengthSkill);
     let shinoTDB: TweakDBID = settings.GetActiveSkillShardTDB(gamedataProficiencyType.ReflexesSkill);
     let engTDB: TweakDBID = settings.GetActiveSkillShardTDB(gamedataProficiencyType.TechnicalAbilitySkill);
     let netTDB: TweakDBID = settings.GetActiveSkillShardTDB(gamedataProficiencyType.IntelligenceSkill);
     let headTDB: TweakDBID = settings.GetActiveSkillShardTDB(gamedataProficiencyType.CoolSkill);
 
-    let allowPerk: Bool = vendorEnabled && settings.enablePerkShards;
-    let allowAttr: Bool = vendorEnabled && settings.enableAttributeShards;
-    let allowFood: Bool = vendorEnabled && settings.enableHealthFood;
+    let allowPerk: Bool = settings.IsPerkShardVendorAllowed(vendorID, vendorType);
+    let allowAttr: Bool = settings.IsAttributeShardVendorAllowed(vendorID, vendorType);
+    let allowFood: Bool = settings.IsHealthFoodVendorAllowed(vendorID, vendorType, this.m_gameInstance);
     let allowCW: Bool = settings.IsCWCapacityVendorAllowed(vendorID, vendorType, this.m_gameInstance);
+    let allowRAM: Bool = settings.IsRAMShardVendorAllowed(vendorID, vendorType, this.m_gameInstance);
     let allowSolo: Bool = settings.IsSkillShardVendorAllowed(vendorID, vendorType, gamedataProficiencyType.StrengthSkill, this.m_gameInstance);
     let allowShino: Bool = settings.IsSkillShardVendorAllowed(vendorID, vendorType, gamedataProficiencyType.ReflexesSkill, this.m_gameInstance);
     let allowEng: Bool = settings.IsSkillShardVendorAllowed(vendorID, vendorType, gamedataProficiencyType.TechnicalAbilitySkill, this.m_gameInstance);
@@ -833,6 +1016,7 @@ private func EnsurePAFSStock(settings: ref<PAFSSettings>) -> Void {
     this.SyncPAFSItemStock(attrTDB, allowAttr, transSystem);
     this.SyncPAFSItemStock(foodTDB, allowFood, transSystem);
     this.SyncPAFSItemStock(cwTDB, allowCW, transSystem);
+    this.SyncPAFSItemStock(ramTDB, allowRAM, transSystem);
     this.SyncPAFSItemStock(soloTDB, allowSolo, transSystem);
     this.SyncPAFSItemStock(shinoTDB, allowShino, transSystem);
     this.SyncPAFSItemStock(engTDB, allowEng, transSystem);
@@ -864,10 +1048,11 @@ public func GetItemsForSale(checkPlayerCanBuy: Bool) -> array<SItemStack> {
     let vendorID: TweakDBID = this.GetVendorTweakID();
     let vendorType: gamedataVendorType = this.GetVendorType();
     let vendorEnabled: Bool = settings.IsVendorRecordEnabled(vendorID, vendorType);
-    let allowPerk: Bool = vendorEnabled && settings.enablePerkShards;
-    let allowAttr: Bool = vendorEnabled && settings.enableAttributeShards;
-    let allowFood: Bool = vendorEnabled && settings.enableHealthFood;
+    let allowPerk: Bool = settings.IsPerkShardVendorAllowed(vendorID, vendorType);
+    let allowAttr: Bool = settings.IsAttributeShardVendorAllowed(vendorID, vendorType);
+    let allowFood: Bool = settings.IsHealthFoodVendorAllowed(vendorID, vendorType, this.m_gameInstance);
     let allowCW: Bool = settings.IsCWCapacityVendorAllowed(vendorID, vendorType, this.m_gameInstance);
+    let allowRAM: Bool = settings.IsRAMShardVendorAllowed(vendorID, vendorType, this.m_gameInstance);
     let allowSolo: Bool = settings.IsSkillShardVendorAllowed(vendorID, vendorType, gamedataProficiencyType.StrengthSkill, this.m_gameInstance);
     let allowShino: Bool = settings.IsSkillShardVendorAllowed(vendorID, vendorType, gamedataProficiencyType.ReflexesSkill, this.m_gameInstance);
     let allowEng: Bool = settings.IsSkillShardVendorAllowed(vendorID, vendorType, gamedataProficiencyType.TechnicalAbilitySkill, this.m_gameInstance);
@@ -879,6 +1064,7 @@ public func GetItemsForSale(checkPlayerCanBuy: Bool) -> array<SItemStack> {
     let attrTDB: TweakDBID = t"Items.PAFS_AttributeShard";
     let foodTDB: TweakDBID = t"Items.PAFS_HealthFood";
     let cwTDB: TweakDBID = t"Items.PAFS_CyberwareCapacityShard";
+    let ramTDB: TweakDBID = t"Items.PAFS_RAMShard";
     let soloTDB: TweakDBID = settings.GetActiveSkillShardTDB(gamedataProficiencyType.StrengthSkill);
     let shinoTDB: TweakDBID = settings.GetActiveSkillShardTDB(gamedataProficiencyType.ReflexesSkill);
     let engTDB: TweakDBID = settings.GetActiveSkillShardTDB(gamedataProficiencyType.TechnicalAbilitySkill);
@@ -890,6 +1076,7 @@ public func GetItemsForSale(checkPlayerCanBuy: Bool) -> array<SItemStack> {
     let addedAttr: Bool = false;
     let addedFood: Bool = false;
     let addedCW: Bool = false;
+    let addedRAM: Bool = false;
     let addedSolo: Bool = false;
     let addedShino: Bool = false;
     let addedEng: Bool = false;
@@ -906,6 +1093,8 @@ public func GetItemsForSale(checkPlayerCanBuy: Bool) -> array<SItemStack> {
             if allowFood && !addedFood { ArrayPush(filtered, stack); addedFood = true; }
         } else if itemTDB == cwTDB {
             if allowCW && !addedCW { ArrayPush(filtered, stack); addedCW = true; }
+        } else if itemTDB == ramTDB {
+            if allowRAM && !addedRAM { ArrayPush(filtered, stack); addedRAM = true; }
         } else if itemTDB == soloTDB {
             if allowSolo && !addedSolo { ArrayPush(filtered, stack); addedSolo = true; }
         } else if itemTDB == shinoTDB {
@@ -945,6 +1134,9 @@ public static func GetBuyPrice(vendorObject: wref<GameObject>, itemID: ItemID) -
             }
             if tdbID == t"Items.PAFS_CyberwareCapacityShard" {
                 return settings.GetCWCapacityShardPrice();
+            }
+            if tdbID == t"Items.PAFS_RAMShard" {
+                return settings.GetRAMShardPrice();
             }
             if tdbID == t"Items.PAFS_HealthFood" {
                 return settings.GetHealthFoodPrice();
@@ -1019,7 +1211,62 @@ protected cb func OnItemAddedToInventory(evt: ref<ItemAddedEvent>) -> Bool {
         return true;
     }
 
-    // 2. Permanent Health Food Multi-Consumption
+    // 2. Cyberware RAM Shard Multi-Consumption
+    if tdbID == t"Items.PAFS_RAMShard" {
+        let transSystem: ref<TransactionSystem> = GameInstance.GetTransactionSystem(this.GetGame());
+        let count: Int32 = transSystem.GetItemQuantity(this, evt.itemID);
+        if count > 0 {
+            transSystem.RemoveItem(this, evt.itemID, count);
+
+            let settings: ref<PAFSSettings> = PAFSSettings.Get(this.GetGame());
+            let bonusPerShard: Float = 1.0;
+            let maxCap: Float = 50.0;
+            if IsDefined(settings) {
+                bonusPerShard = Cast<Float>(settings.ramBonus);
+                maxCap = Cast<Float>(settings.ramCap);
+            }
+
+            let statsSystem: ref<StatsSystem> = GameInstance.GetStatsSystem(this.GetGame());
+            let currentRAM: Float = 0.0;
+            if IsDefined(statsSystem) {
+                currentRAM = statsSystem.GetStatValue(Cast<StatsObjectID>(this.GetEntityID()), gamedataStatType.Memory);
+            }
+
+            if bonusPerShard > 0.0 && currentRAM < maxCap {
+                let totalBonus: Float = bonusPerShard * Cast<Float>(count);
+                if (currentRAM + totalBonus) > maxCap {
+                    totalBonus = maxCap - currentRAM;
+                }
+
+                let modifier: ref<gameConstantStatModifierData> = new gameConstantStatModifierData();
+                modifier.modifierType = gameStatModifierType.Additive;
+                modifier.statType = gamedataStatType.Memory;
+                modifier.value = totalBonus;
+                statsSystem.AddSavedModifier(Cast<StatsObjectID>(this.GetEntityID()), modifier);
+
+                let bonusInt: Int32 = Cast<Int32>(totalBonus);
+                let shardName: String = GetLocalizedTextByKey(TweakDBInterface.GetItemRecord(tdbID).DisplayName());
+                if StrLen(shardName) == 0 {
+                    shardName = "RAM Upgrade";
+                }
+                let notification_Message: String = shardName + "\n+" + ToString(bonusInt) + " Max RAM";
+                if (currentRAM + totalBonus) >= maxCap {
+                    notification_Message = notification_Message + " (Max " + ToString(Cast<Int32>(maxCap)) + " Reached)";
+                }
+                this.SetWarningMessage(notification_Message, SimpleMessageType.Neutral);
+            } else if currentRAM >= maxCap {
+                let shardName: String = GetLocalizedTextByKey(TweakDBInterface.GetItemRecord(tdbID).DisplayName());
+                if StrLen(shardName) == 0 {
+                    shardName = "RAM Upgrade";
+                }
+                let notification_Message: String = shardName + "\nMaximum RAM (" + ToString(Cast<Int32>(maxCap)) + ") Reached";
+                this.SetWarningMessage(notification_Message, SimpleMessageType.Neutral);
+            }
+        }
+        return true;
+    }
+
+    // 3. Permanent Health Food Multi-Consumption
     if tdbID == t"Items.PAFS_HealthFood" {
         let transSystem: ref<TransactionSystem> = GameInstance.GetTransactionSystem(this.GetGame());
         let count: Int32 = transSystem.GetItemQuantity(this, evt.itemID);
