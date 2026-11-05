@@ -555,12 +555,12 @@ public class PAFSSettings extends ScriptableSystem {
             return true;
         }
         if Equals(this.ramDistribution, PAFSRAMDistribution.RipperdocsAndNetrunners) {
-            let isNet: Bool = PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) && this.enableNetrunners;
-            let isRip: Bool = Equals(vendorType, gamedataVendorType.Cyberware) && this.enableRipperdocs;
+            let isNet: Bool = (PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && this.enableNetrunners;
+            let isRip: Bool = (Equals(vendorType, gamedataVendorType.RipperDoc) || vendorID == t"Vendors.cz_stadium_junk_01_michal_k") && this.enableRipperdocs;
             return isNet || isRip;
         }
         // Default: Netrunners & Skill Trainers Only (includes Michal Kiciński)
-        return PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) && this.enableNetrunners;
+        return (PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && this.enableNetrunners;
     }
 
     public func IsSkillShardVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType, skillProf: gamedataProficiencyType, gi: GameInstance) -> Bool {
@@ -1164,7 +1164,7 @@ protected cb func OnItemAddedToInventory(evt: ref<ItemAddedEvent>) -> Bool {
                 let bonusInt: Int32 = Cast<Int32>(totalBonus);
                 let shardName: String = GetLocalizedTextByKey(TweakDBInterface.GetItemRecord(tdbID).DisplayName());
                 if StrLen(shardName) == 0 {
-                    shardName = "Cyberware RAM Shard";
+                    shardName = "RAM Upgrade";
                 }
                 let notification_Message: String = shardName + "\n+" + ToString(bonusInt) + " Max RAM";
                 if (currentRAM + totalBonus) >= maxCap {
@@ -1174,7 +1174,7 @@ protected cb func OnItemAddedToInventory(evt: ref<ItemAddedEvent>) -> Bool {
             } else if currentRAM >= maxCap {
                 let shardName: String = GetLocalizedTextByKey(TweakDBInterface.GetItemRecord(tdbID).DisplayName());
                 if StrLen(shardName) == 0 {
-                    shardName = "Cyberware RAM Shard";
+                    shardName = "RAM Upgrade";
                 }
                 let notification_Message: String = shardName + "\nMaximum RAM (" + ToString(Cast<Int32>(maxCap)) + ") Reached";
                 this.SetWarningMessage(notification_Message, SimpleMessageType.Neutral);
