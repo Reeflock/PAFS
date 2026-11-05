@@ -1,6 +1,6 @@
-# PAFS - Perks, Attributes & Skills for Sale
+# PAFS - Perks, Attributes, Skills & RAM for Sale
 
-A lightweight, highly configurable progression and economy overhaul for **Cyberpunk 2077 (2.0+ & Phantom Liberty)** that adds **Perk Point Shards**, **Attribute Point Shards**, **Cyberware Capacity Shards**, **5-Tier Skill Progression Shards**, and **Permanent Health Food** to vendor inventories across Night City and Dogtown.
+A lightweight, highly configurable progression and economy overhaul for **Cyberpunk 2077 (2.0+ & Phantom Liberty)** that adds **Perk Point Shards**, **Attribute Point Shards**, **Cyberware Capacity Shards**, **Cyberware RAM Shards**, **5-Tier Skill Progression Shards**, and **Permanent Health Food** to vendor inventories across Night City and Dogtown.
 
 Complete with real-time in-game Mod Settings, authentic CDPR localization & icons, strict cap protections, and safe, save-friendly injection.
 
@@ -17,6 +17,10 @@ Complete with real-time in-game Mod Settings, authentic CDPR localization & icon
 * **Cyberware Capacity Shard:** Permanently increases Cyberware Capacity (Humanity).  
   * *Cap Protection:* Automatically stops selling once the engine hard cap of **450 Capacity** is reached.
   * *Configurable Bonus:* Adjustable from +1 to +25 capacity per shard (default: +5).
+* **Cyberware RAM Shard:** Permanently increases maximum Cyberware RAM.  
+  * *Cap Protection:* Automatically stops selling once the configured hard-cap is reached (default: **50 RAM**, adjustable from 30 to 64).
+  * *Configurable Bonus:* Adjustable from +1 to +4 RAM per shard (default: +1).
+  * *Authentic Presentation:* Uses CDPR's native frontal cortex RAM upgrade icon and authentic Cyberware localization keys.
 * **Skill Progression Shards (5 Skills $\times$ 5 Tiers):**  
   * Grants progression XP directly to **Solo**, **Shinobi**, **Engineer**, **Netrunner**, or **Headhunter**.
   * Features authentic CDPR localization keys and unique skillbook icons for each discipline.
@@ -29,6 +33,7 @@ Complete with real-time in-game Mod Settings, authentic CDPR localization & icon
     * **Tier 5 (Master):** +5,000 XP
 * **Permanent Health Food (+7 Max Health):**  
   * Permanently increases V's maximum health pool by +7 per unit, mirroring Phantom Liberty's iconic consumables.
+  * Fully uncapped multi-purchase support enabled by default.
 
 ---
 
@@ -48,6 +53,14 @@ Configure which stores carry specific items or choose a lore-accurate distributi
 * **Cyberware Capacity Distribution:**
   * **Ripperdocs Only (Recommended - Default):** Restricts capacity shards to Ripperdoc clinics and the Dogtown Stadium dealer.
   * **All Enabled PAFS Vendors:** Sold at all enabled stores.
+* **Cyberware RAM Shard Distribution:**
+  * **Netrunners Only (Recommended - Default):** Restricts RAM shards to Netrunner specialists, tech stores, and the Dogtown Stadium dealer.
+  * **Netrunners & Ripperdocs:** Available at both Netrunner shops and cyberware clinics across Night City.
+  * **All Enabled PAFS Vendors:** Sold at all enabled stores.
+* **Permanent Health Food Distribution:**
+  * **Food Vendors Only (Recommended - Default):** Available at diners, noodle kiosks, street food stalls, and nightlife bars.
+  * **Food Vendors & Medical Clinics:** Sold at food stalls and medical / pharmacy clinics.
+  * **All Enabled PAFS Vendors:** Sold across all enabled merchant categories.
 
 ---
 
@@ -59,13 +72,14 @@ Configure which stores carry specific items or choose a lore-accurate distributi
 ---
 
 ### 4. Real-Time In-Game Economy & Mod Settings
-Switch between pre-balanced pricing presets on the fly or customize individual sliders from 0 to 100,000 E$:
+Switch between pre-balanced pricing presets on the fly or customize individual sliders from 0 to 150,000 E$:
 
 | Item Type | Casual Preset | Balanced Preset (Default) | Expensive Preset | Custom Slider |
 | :--- | :--- | :--- | :--- | :--- |
 | **Perk Point Shard** | 3,500 E$ | 20,000 E$ | 50,000 E$ | 0 – 100,000 E$ |
 | **Attribute Point Shard** | 5,000 E$ | 30,000 E$ | 65,000 E$ | 0 – 100,000 E$ |
 | **Cyberware Capacity Shard** | 4,000 E$ | 25,000 E$ | 55,000 E$ | 0 – 100,000 E$ |
+| **Cyberware RAM Shard (+1 RAM)** | 8,000 E$ | 35,000 E$ | 75,000 E$ | 0 – 150,000 E$ |
 | **Permanent Health Food (+7 HP)** | 2,500 E$ | 10,000 E$ | 30,000 E$ | 0 – 100,000 E$ |
 | **Skill Shards (Tier 1: +500 XP)** | 1,500 E$ | 6,000 E$ | 15,000 E$ | Flat Slider |
 | **Skill Shards (Tier 2: +1,000 XP)** | 3,000 E$ | 12,000 E$ | 28,000 E$ | Flat Slider |
@@ -135,10 +149,10 @@ Delete the following directories from your Cyberpunk 2077 installation:
 Open Cyberpunk 2077 $\rightarrow$ Pause Menu $\rightarrow$ **Mod Settings** $\rightarrow$ **PAFS - Perks & Attributes for Sale**:
 
 * **Category 1: Quick Presets** — `Casual`, `Balanced (Default)`, `Expensive`, or `Custom`.
-* **Category 2: Advanced Prices** — Individual price sliders (0 to 100,000 E$) for all 5 item categories when preset is set to `Custom`.
-* **Category 3: Item Availability** — Independent toggles for Perk Shards, Attribute Shards, Capacity Shards (with distribution & bonus sliders), and Permanent Health Food.
+* **Category 2: Advanced Prices** — Individual price sliders (0 to 150,000 E$) for all 6 item categories when preset is set to `Custom`.
+* **Category 3: Item Availability** — Independent toggles for Perk Shards, Attribute Shards, Capacity Shards (with distribution & bonus sliders), Cyberware RAM Shards (with distribution, bonus, and cap sliders), and Permanent Health Food (with distribution selector).
 * **Category 4: Skill Progression Shards** — Master toggle, Tier selection (T1 through T5), and Distribution mode (`Specialized`, `Ripperdocs & Netrunners`, `All Vendors`).
-* **Category 5: Vendor Availability** — Granular vendor toggles: Weapons, Ripperdocs, Netrunners & Trainers, Junk Shops & Kiosks (enabled by default), Pharmacies, Food Stalls, and Clothing Stores.
+* **Category 5: Vendor Availability** — Granular vendor toggles: Weapons, Ripperdocs, Netrunners & Trainers, Junk Shops & Kiosks, Food & Bars (enabled by default), Pharmacies, and Clothing Stores.
 
 ---
 
