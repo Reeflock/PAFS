@@ -75,6 +75,31 @@ Items.PAFS_CyberwareCapacityShard:
     - DontShowLooted
     - LargeSkillbook
 
+# 6. Custom Cyberware RAM Shard
+Items.PAFS_RAMShard:
+  $base: Items.CWCapacityPermaReward_Legendary
+  isSingleInstance: True
+  quality: Quality.Legendary
+  icon:
+    atlasResourcePath: base\gameplay\gui\common\icons\mappin_icons.inkatlas
+    atlasPartName: netrunner
+  displayName: LocKey#51160
+  localizedDescription: LocKey#51342
+  OnEquip: []
+  OnAttach: []
+  OnLooted: []
+  objectActions: []
+  effectors: []
+  statModifiers: []
+  statModifierGroups: []
+  tags:
+    - Preload
+    - Consumable
+    - skillbook
+    - SkipActivityLogOnRemove
+    - DontShowLooted
+    - LargeSkillbook
+
 # 6. Custom Skill Progression Shards
 # -------------------------------------------------------------
 # Base Templates
@@ -307,6 +332,11 @@ Vendors.PAFS_VendorItem_HealthFood:
 Vendors.PAFS_VendorItem_CWCapacityShard:
   $type: VendorItem
   item: Items.PAFS_CyberwareCapacityShard
+  quantity: [ Vendors.PAFS_StockModifier ]
+
+Vendors.PAFS_VendorItem_RAMShard:
+  $type: VendorItem
+  item: Items.PAFS_RAMShard
   quantity: [ Vendors.PAFS_StockModifier ]
 
 Vendors.PAFS_VendorItem_SoloShard:
