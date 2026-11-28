@@ -865,6 +865,14 @@ public class PAFSSettings extends ScriptableSystem {
         return false;
     }
 
+    public static func ClampShardsToHeadroom(current: Float, cap: Float, bonusPerShard: Int32, maxQty: Int32) -> Int32 {
+        if bonusPerShard <= 0 || current >= cap {
+            return 1;
+        }
+        let needed: Int32 = CeilF((cap - current) / Cast<Float>(bonusPerShard));
+        return Clamp(needed, 1, maxQty);
+    }
+
     public static func Get(gi: GameInstance) -> ref<PAFSSettings> {
         return GameInstance.GetScriptableSystemsContainer(gi).Get(n"PAFSSettings") as PAFSSettings;
     }
@@ -1403,4 +1411,103 @@ public func CompleteAction(gameInstance: GameInstance) -> Void {
             player.SetWarningMessage(notification_Message, SimpleMessageType.Neutral);
         }
     }
+}
+
+// -----------------------------------------------------------------
+// Vendor Quantity Picker Hard-Cap Clamp
+// -----------------------------------------------------------------
+@wrapMethod(FullscreenVendorGameController)
+private func GetMaxQuantity(item: wref<UIInventoryItem>, opt isPlayerItem: Bool, opt isBuybackStack: Bool) -> Int32 {
+    let maxQty: Int32 = wrappedMethod(item, isPlayerItem, isBuybackStack);
+    if isPlayerItem || isBuybackStack || maxQty <= 1 {
+        return maxQty;
+    }
+    if !IsDefined(this.m_vendorUserData) || IsDefined(this.m_storageUserData) {
+        return maxQty;
+    }
+    if !IsDefined(item) || !IsDefined(this.m_player) {
+        return maxQty;
+    }
+
+    let gi: GameInstance = this.m_player.GetGame();
+    let settings: ref<PAFSSettings> = PAFSSettings.Get(gi);
+    if !IsDefined(settings) {
+        return maxQty;
+    }
+
+    let tdbID: TweakDBID = item.GetTweakDBID();
+    let playerID: StatsObjectID = Cast<StatsObjectID>(this.m_player.GetEntityID());
+
+    if tdbID == t"Items.PAFS_CyberwareCapacityShard" {
+        let statsSystem: ref<StatsSystem> = GameInstance.GetStatsSystem(gi);
+        if IsDefined(statsSystem) {
+            let currentCap: Float = statsSystem.GetStatValue(playerID, gamedataStatType.Humanity);
+            return PAFSSettings.ClampShardsToHeadroom(currentCap, 450.0, settings.cwCapacityBonus, maxQty);
+        }
+        return maxQty;
+    }
+
+    if tdbID == t"Items.PAFS_RAMShard" {
+        let statsSystem: ref<StatsSystem> = GameInstance.GetStatsSystem(gi);
+        if IsDefined(statsSystem) {
+            let currentRAM: Float = statsSystem.GetStatValue(playerID, gamedataStatType.Memory);
+            return PAFSSettings.ClampShardsToHeadroom(currentRAM, Cast<Float>(settings.ramCap), settings.ramBonus, maxQty);
+        }
+        return maxQty;
+    }
+
+    if PAFSSettings.IsPAFSSkillShard(tdbID) {
+        let profType: gamedataProficiencyType = gamedataProficiencyType.StrengthSkill;
+        let skillName: String = "";
+        let xpPerShard: Int32 = 1000;
+        if !PAFSSettings.GetSkillShardData(tdbID, profType, skillName, xpPerShard) || xpPerShard <= 0 {
+            xpPerShard = settings.GetSkillShardXP();
+        }
+        if xpPerShard <= 0 {
+            return maxQty;
+        }
+
+        let pds: ref<PlayerDevelopmentSystem> = GameInstance.GetScriptableSystemsContainer(gi).Get(n"PlayerDevelopmentSystem") as PlayerDevelopmentSystem;
+        if !IsDefined(pds) {
+            return maxQty;
+        }
+
+        let curLvl: Int32 = pds.GetProficiencyLevel(this.m_player, profType);
+        if curLvl >= 60 {
+            return 1;
+        }
+
+        let totalXP: Int32 = pds.GetRemainingExpForLevelUp(this.m_player, profType);
+        if totalXP <= 0 {
+            return 1;
+        }
+
+        let maxNeededXP: Int32 = maxQty * xpPerShard;
+        if curLvl < 59 && totalXP < maxNeededXP {
+            let profRecord: wref<Proficiency_Record> = RPGManager.GetProficiencyRecord(profType);
+            let statsDataSys: ref<StatsDataSystem> = GameInstance.GetStatsDataSystem(gi);
+            if !IsDefined(profRecord) || !IsDefined(statsDataSys) {
+                return maxQty;
+            }
+            let curveSet: CName = profRecord.CurveSetName();
+            let colName: CName = profRecord.CurveName();
+            if Equals(curveSet, n"") || Equals(colName, n"") {
+                return maxQty;
+            }
+            let nextLvl: Int32 = curLvl + 2;
+            while nextLvl <= 60 && totalXP < maxNeededXP {
+                let stepXP: Int32 = Cast<Int32>(statsDataSys.GetValueFromCurve(curveSet, Cast<Float>(nextLvl), colName));
+                if stepXP <= 0 {
+                    return maxQty;
+                }
+                totalXP += stepXP;
+                nextLvl += 1;
+            }
+        }
+
+        let needed: Int32 = CeilF(Cast<Float>(totalXP) / Cast<Float>(xpPerShard));
+        return Clamp(needed, 1, maxQty);
+    }
+
+    return maxQty;
 }
