@@ -52,7 +52,7 @@ Configure which stores carry specific items or choose a lore-accurate distributi
   * **All Enabled PAFS Vendors:** Stocks available skills everywhere PAFS items appear.
 * **Perk & Attribute Shard Distribution:**
   * **Standard Shops (Recommended - Default):** Sold across Weapons, Ripperdocs, Netrunners, and Junk vendors (excludes diners, food/drink stalls, pharmacies, and clothing stores).
-  * **All Enabled PAFS Vendors:** Sold at every enabled merchant category in Category 5 (including Food, Medical & Clothing).
+  * **All Enabled PAFS Vendors:** Sold at every enabled merchant category in Category 4 (including Food, Medical & Clothing).
 * **Cyberware Capacity Distribution:**
   * **Ripperdocs Only (Recommended - Default):** Restricts capacity shards to Ripperdoc clinics and the Dogtown Stadium dealer.
   * **All Enabled PAFS Vendors:** Sold at all enabled stores.
@@ -151,11 +151,10 @@ Delete the following directories from your Cyberpunk 2077 installation:
 
 Open Cyberpunk 2077 $\rightarrow$ Pause Menu $\rightarrow$ **Mod Settings** $\rightarrow$ **PAFS - Perks & Attributes for Sale**:
 
-* **Category 1: Quick Presets** — `Casual`, `Balanced (Default)`, `Expensive`, or `Custom`.
-* **Category 2: Advanced Prices** — Individual price sliders (0 to 150,000 E$) for all 6 item categories when preset is set to `Custom`.
-* **Category 3: Item Availability** — Independent toggles and distribution selectors for Perk Shards, Attribute Shards, Capacity Shards (with bonus slider), Cyberware RAM Shards (with bonus and cap sliders), and Permanent Health Food.
-* **Category 4: Skill Progression Shards** — Master toggle, Tier selection (T1 through T5), and Distribution mode (`Specialized`, `Ripperdocs & Netrunners`, `All Vendors`).
-* **Category 5: Vendor Availability** — Granular vendor opt-out toggles (all enabled by default): Weapons, Ripperdocs, Netrunners & Trainers, Junk Shops & Kiosks, Food & Bars, Pharmacies, and Clothing Stores.
+* **Category 1: Pricing** — Quick preset selector (`Casual`, `Balanced (Default)`, `Expensive`, or `Custom`); selecting `Custom` dynamically reveals all 6 price sliders (0 to 150,000 E$).
+* **Category 2: Item Availability** — Independent toggles for Perk Shards, Attribute Shards, Capacity Shards, Cyberware RAM Shards, and Permanent Health Food, each dynamically showing its distribution selector and shard sliders only while enabled.
+* **Category 3: Skill Progression Shards** — Master toggle that dynamically reveals Tier selection (T1 through T5) and Distribution mode (`Specialized`, `Ripperdocs & Netrunners`, `All Vendors`) when enabled.
+* **Category 4: Vendor Availability** — Granular global opt-out toggles (all enabled by default): Weapons, Ripperdocs, Netrunners & Trainers, Junk Shops & Kiosks, Food & Bars, Pharmacies, and Clothing Stores.
 
 ---
 
