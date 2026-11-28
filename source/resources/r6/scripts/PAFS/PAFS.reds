@@ -41,193 +41,228 @@ public enum PAFSFoodDistribution {
     AllVendors = 2
 }
 
+public enum PAFSNeuralDistribution {
+    LoreFriendly = 0,
+    AllVendors = 1
+}
+
 public class PAFSSettings extends ScriptableSystem {
     // -------------------------------------------------------------
-    // Category 1: Quick Presets
+    // Category 1: Pricing (Preset & Conditional Custom Sliders)
     // -------------------------------------------------------------
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
-    @runtimeProperty("ModSettings.category", "Quick Presets")
+    @runtimeProperty("ModSettings.category", "Pricing")
     @runtimeProperty("ModSettings.category.order", "1")
     @runtimeProperty("ModSettings.displayName", "Price Preset")
-    @runtimeProperty("ModSettings.description", "Quick economy scale (Casual, Balanced, Expensive) . Select 'Custom' to use sliders below.")
+    @runtimeProperty("ModSettings.description", "Quick economy scale (Casual, Balanced, Expensive). Select 'Custom' to reveal price sliders below.")
     @runtimeProperty("ModSettings.displayValues.Casual", "Casual Preset")
     @runtimeProperty("ModSettings.displayValues.Balanced", "Balanced Preset (Default)")
     @runtimeProperty("ModSettings.displayValues.Expensive", "Expensive Preset")
     @runtimeProperty("ModSettings.displayValues.Custom", "Custom (Use Advanced Sliders)")
     public let pricePreset: PAFSPricePreset = PAFSPricePreset.Balanced;
 
-    // -------------------------------------------------------------
-    // Category 2: Advanced Prices
-    // -------------------------------------------------------------
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
-    @runtimeProperty("ModSettings.category", "Advanced Prices")
-    @runtimeProperty("ModSettings.category.order", "2")
+    @runtimeProperty("ModSettings.category", "Pricing")
+    @runtimeProperty("ModSettings.category.order", "1")
     @runtimeProperty("ModSettings.displayName", "Perk Shard Price")
     @runtimeProperty("ModSettings.description", "Price in E$ for +1 Perk Point shard. (Custom preset only)")
     @runtimeProperty("ModSettings.step", "500")
     @runtimeProperty("ModSettings.min", "0")
     @runtimeProperty("ModSettings.max", "100000")
+    @runtimeProperty("ModSettings.dependency", "pricePreset=Custom")
     public let perkShardPrice: Int32 = 20000;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
-    @runtimeProperty("ModSettings.category", "Advanced Prices")
-    @runtimeProperty("ModSettings.category.order", "2")
+    @runtimeProperty("ModSettings.category", "Pricing")
+    @runtimeProperty("ModSettings.category.order", "1")
     @runtimeProperty("ModSettings.displayName", "Attribute Shard Price")
     @runtimeProperty("ModSettings.description", "Price in E$ for +1 Attribute Point shard. (Custom preset only)")
     @runtimeProperty("ModSettings.step", "500")
     @runtimeProperty("ModSettings.min", "0")
     @runtimeProperty("ModSettings.max", "100000")
+    @runtimeProperty("ModSettings.dependency", "pricePreset=Custom")
     public let attributeShardPrice: Int32 = 30000;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
-    @runtimeProperty("ModSettings.category", "Advanced Prices")
-    @runtimeProperty("ModSettings.category.order", "2")
+    @runtimeProperty("ModSettings.category", "Pricing")
+    @runtimeProperty("ModSettings.category.order", "1")
     @runtimeProperty("ModSettings.displayName", "Capacity Shard Price")
     @runtimeProperty("ModSettings.description", "Price in E$ for Cyberware Capacity shard. (Custom preset only)")
     @runtimeProperty("ModSettings.step", "500")
     @runtimeProperty("ModSettings.min", "0")
     @runtimeProperty("ModSettings.max", "100000")
+    @runtimeProperty("ModSettings.dependency", "pricePreset=Custom")
     public let cwCapacityShardPrice: Int32 = 25000;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
-    @runtimeProperty("ModSettings.category", "Advanced Prices")
-    @runtimeProperty("ModSettings.category.order", "2")
+    @runtimeProperty("ModSettings.category", "Pricing")
+    @runtimeProperty("ModSettings.category.order", "1")
     @runtimeProperty("ModSettings.displayName", "Skill Shard Price")
     @runtimeProperty("ModSettings.description", "Flat price in E$ for Skill Progression shards. (Custom preset only)")
     @runtimeProperty("ModSettings.step", "500")
     @runtimeProperty("ModSettings.min", "0")
     @runtimeProperty("ModSettings.max", "100000")
+    @runtimeProperty("ModSettings.dependency", "pricePreset=Custom")
     public let skillShardPrice: Int32 = 12000;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
-    @runtimeProperty("ModSettings.category", "Advanced Prices")
-    @runtimeProperty("ModSettings.category.order", "2")
+    @runtimeProperty("ModSettings.category", "Pricing")
+    @runtimeProperty("ModSettings.category.order", "1")
     @runtimeProperty("ModSettings.displayName", "Health Food Price")
     @runtimeProperty("ModSettings.description", "Price in E$ for Permanent Health Food (+7 HP). (Custom preset only)")
     @runtimeProperty("ModSettings.step", "500")
     @runtimeProperty("ModSettings.min", "0")
     @runtimeProperty("ModSettings.max", "100000")
+    @runtimeProperty("ModSettings.dependency", "pricePreset=Custom")
     public let healthFoodPrice: Int32 = 10000;
 
-    @runtimeProperty("ModSettings.category", "Advanced Prices")
-    @runtimeProperty("ModSettings.category.order", "2")
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Pricing")
+    @runtimeProperty("ModSettings.category.order", "1")
     @runtimeProperty("ModSettings.displayName", "RAM Shard Price")
-    @runtimeProperty("ModSettings.description", "Price in E$ for Cyberware RAM Shard (+1 Max RAM). (Custom preset only)")
+    @runtimeProperty("ModSettings.description", "Price in E$ for Cyberware RAM Shard. (Custom preset only)")
     @runtimeProperty("ModSettings.step", "1000")
     @runtimeProperty("ModSettings.min", "0")
     @runtimeProperty("ModSettings.max", "150000")
+    @runtimeProperty("ModSettings.dependency", "pricePreset=Custom")
     public let ramShardPrice: Int32 = 35000;
 
     // -------------------------------------------------------------
-    // Category 3: Item Availability
+    // Category 2: Item Availability
     // -------------------------------------------------------------
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
-    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Perk Point Shards")
     @runtimeProperty("ModSettings.description", "Stock +1 Perk Point shards in shops. Learned instantly upon purchase.")
     public let enablePerkShards: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
-    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.category.order", "2")
+    @runtimeProperty("ModSettings.displayName", "Perk Shard Distribution")
+    @runtimeProperty("ModSettings.description", "Excludes Food, Medical & Clothing: Combat, Ripperdocs, Netrunners & Junk only. | All Enabled: All merchant categories enabled in Vendor Availability.")
+    @runtimeProperty("ModSettings.displayValues.LoreFriendly", "Standard Shops (Recommended)")
+    @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
+    @runtimeProperty("ModSettings.dependency", "enablePerkShards")
+    public let perkDistribution: PAFSNeuralDistribution = PAFSNeuralDistribution.LoreFriendly;
+
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Item Availability")
+    @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Attribute Point Shards")
     @runtimeProperty("ModSettings.description", "Stock +1 Attribute Point shards in shops. Learned instantly upon purchase.")
     public let enableAttributeShards: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
-    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.category.order", "2")
+    @runtimeProperty("ModSettings.displayName", "Attribute Shard Distribution")
+    @runtimeProperty("ModSettings.description", "Excludes Food, Medical & Clothing: Combat, Ripperdocs, Netrunners & Junk only. | All Enabled: All merchant categories enabled in Vendor Availability.")
+    @runtimeProperty("ModSettings.displayValues.LoreFriendly", "Standard Shops (Recommended)")
+    @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
+    @runtimeProperty("ModSettings.dependency", "enableAttributeShards")
+    public let attributeDistribution: PAFSNeuralDistribution = PAFSNeuralDistribution.LoreFriendly;
+
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Item Availability")
+    @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Cyberware Capacity Shards")
     @runtimeProperty("ModSettings.description", "Stock Cyberware Capacity shards in shops. Stops selling when 450 cap is reached.")
     public let enableCWCapacityShards: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
-    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Capacity Shard Distribution")
     @runtimeProperty("ModSettings.description", "Ripperdocs Only restricts shards to clinics & Dogtown Stadium. All Vendors sells everywhere.")
     @runtimeProperty("ModSettings.displayValues.RipperdocsOnly", "Ripperdocs Only (Recommended)")
     @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
+    @runtimeProperty("ModSettings.dependency", "enableCWCapacityShards")
     public let cwDistribution: PAFSCWDistribution = PAFSCWDistribution.RipperdocsOnly;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
-    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Capacity Bonus per Shard")
     @runtimeProperty("ModSettings.description", "Capacity granted per shard (+1 to +25). Clamped at 450 cap.")
     @runtimeProperty("ModSettings.step", "1")
     @runtimeProperty("ModSettings.min", "1")
     @runtimeProperty("ModSettings.max", "25")
+    @runtimeProperty("ModSettings.dependency", "enableCWCapacityShards")
     public let cwCapacityBonus: Int32 = 5;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
-    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Cyberware RAM Shards")
-    @runtimeProperty("ModSettings.description", "Stock Cyberware RAM shards (+1 Max RAM) in shops. Stops selling when cap is reached.")
+    @runtimeProperty("ModSettings.description", "Stock Cyberware RAM shards in shops. Stops selling when cap is reached.")
     public let enableRAMShards: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
-    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "RAM Shard Distribution")
-    @runtimeProperty("ModSettings.description", "Netrunners Only: Netrunner shops & Dogtown Stadium. | Netrunners & Ripperdocs: Netrunner shops and Ripperdocs. | All Enabled: All merchant categories enabled in Category 5.")
+    @runtimeProperty("ModSettings.description", "Netrunners Only: Netrunner shops & Dogtown Stadium. | Netrunners & Ripperdocs: Netrunner shops and Ripperdocs. | All Enabled: All merchant categories enabled in Vendor Availability.")
     @runtimeProperty("ModSettings.displayValues.NetrunnersOnly", "Netrunners Only (Recommended)")
     @runtimeProperty("ModSettings.displayValues.RipperdocsAndNetrunners", "Netrunners & Ripperdocs")
     @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
+    @runtimeProperty("ModSettings.dependency", "enableRAMShards")
     public let ramDistribution: PAFSRAMDistribution = PAFSRAMDistribution.NetrunnersOnly;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
-    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "RAM Bonus per Shard")
     @runtimeProperty("ModSettings.description", "Amount of Max RAM granted per shard consumed (Default: 1).")
     @runtimeProperty("ModSettings.step", "1")
     @runtimeProperty("ModSettings.min", "1")
     @runtimeProperty("ModSettings.max", "4")
+    @runtimeProperty("ModSettings.dependency", "enableRAMShards")
     public let ramBonus: Int32 = 1;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
-    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "RAM Hard-Cap")
     @runtimeProperty("ModSettings.description", "Maximum RAM limit. Vendors stop stocking shards once V reaches this cap (Default: 50).")
     @runtimeProperty("ModSettings.step", "1")
     @runtimeProperty("ModSettings.min", "30")
     @runtimeProperty("ModSettings.max", "64")
+    @runtimeProperty("ModSettings.dependency", "enableRAMShards")
     public let ramCap: Int32 = 50;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
-    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Permanent Health Food")
     @runtimeProperty("ModSettings.description", "Stock Permanent Health Food (+7 Max Health) in shops.")
     public let enableHealthFood: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
-    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Health Food Distribution")
-    @runtimeProperty("ModSettings.description", "Food Vendors Only: Diners, bars, food kiosks, and street food stalls. | Food & Medical: Food stalls and Medical / Pharma clinics. | All Enabled: All merchant categories enabled in Category 5.")
+    @runtimeProperty("ModSettings.description", "Food Vendors Only: Diners, bars, food kiosks, and street food stalls. | Food & Medical: Food stalls and Medical / Pharma clinics. | All Enabled: All merchant categories enabled in Vendor Availability.")
     @runtimeProperty("ModSettings.displayValues.FoodVendorsOnly", "Food Vendors Only (Recommended)")
     @runtimeProperty("ModSettings.displayValues.FoodAndMedical", "Food Vendors & Medical Clinics")
     @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
+    @runtimeProperty("ModSettings.dependency", "enableHealthFood")
     public let foodDistribution: PAFSFoodDistribution = PAFSFoodDistribution.FoodVendorsOnly;
 
     // -------------------------------------------------------------
-    // Category 4: Skill Progression Shards
+    // Category 3: Skill Progression Shards
     // -------------------------------------------------------------
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Skill Progression Shards")
-    @runtimeProperty("ModSettings.category.order", "4")
+    @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Skill Progression Shards")
     @runtimeProperty("ModSettings.description", "Stock custom skill shards (Solo, Shinobi, etc.). Stops selling capped skills (Lvl 60).")
     public let enableSkillShards: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Skill Progression Shards")
-    @runtimeProperty("ModSettings.category.order", "4")
+    @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Skill Shard Tier")
     @runtimeProperty("ModSettings.description", "Shard quality & XP: T1 (+500) | T2 (+1k) | T3 (+2k) | T4 (+3.5k) | T5 (+5k XP).")
     @runtimeProperty("ModSettings.displayValues.Tier1", "Tier 1: Basic (+500 XP)")
@@ -235,69 +270,71 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.displayValues.Tier3", "Tier 3: Advanced (+2,000 XP)")
     @runtimeProperty("ModSettings.displayValues.Tier4", "Tier 4: Expert (+3,500 XP)")
     @runtimeProperty("ModSettings.displayValues.Tier5", "Tier 5: Master (+5,000 XP)")
+    @runtimeProperty("ModSettings.dependency", "enableSkillShards")
     public let skillTier: PAFSSkillShardTier = PAFSSkillShardTier.Tier2;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Skill Progression Shards")
-    @runtimeProperty("ModSettings.category.order", "4")
+    @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Skill Shard Distribution")
-    @runtimeProperty("ModSettings.description", "Specialized: Guns & Melee vendors stock combat skills | Rippers : chrome | Netrunners : hacks | Meds : stims | All 5 in Dogtown.")
+    @runtimeProperty("ModSettings.description", "Specialized: Guns & Melee vendors stock combat skills | Rippers: chrome | Netrunners: hacks | Meds: stims | All 5 in Dogtown.")
     @runtimeProperty("ModSettings.displayValues.Specialized", "Specialized Vendors (Lore-Friendly)")
     @runtimeProperty("ModSettings.displayValues.RipperdocsAndNetrunners", "Ripperdocs & Netrunners Only")
     @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
+    @runtimeProperty("ModSettings.dependency", "enableSkillShards")
     public let skillDistribution: PAFSSkillDistribution = PAFSSkillDistribution.Specialized;
 
     // -------------------------------------------------------------
-    // Category 5: Vendor Availability
+    // Category 4: Vendor Availability
     // -------------------------------------------------------------
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Vendor Availability")
-    @runtimeProperty("ModSettings.category.order", "5")
+    @runtimeProperty("ModSettings.category.order", "4")
     @runtimeProperty("ModSettings.displayName", "Weapon Vendors")
     @runtimeProperty("ModSettings.description", "Firearms, melee weapon shops, and gunsmiths (e.g. Wilson, Arroyo, Coach Fred).")
     public let enableWeapons: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Vendor Availability")
-    @runtimeProperty("ModSettings.category.order", "5")
+    @runtimeProperty("ModSettings.category.order", "4")
     @runtimeProperty("ModSettings.displayName", "Ripperdocs")
     @runtimeProperty("ModSettings.description", "Cyberware clinics across NC & Dogtown (e.g. Viktor, Fingers, Cassius, Farida).")
     public let enableRipperdocs: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Vendor Availability")
-    @runtimeProperty("ModSettings.category.order", "5")
+    @runtimeProperty("ModSettings.category.order", "4")
     @runtimeProperty("ModSettings.displayName", "Netrunners & Trainers")
     @runtimeProperty("ModSettings.description", "Netrunner daemon specialists, tech stores, and trainers (e.g. Yoko, Nix, Pacifica).")
     public let enableNetrunners: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Vendor Availability")
-    @runtimeProperty("ModSettings.category.order", "5")
+    @runtimeProperty("ModSettings.category.order", "4")
     @runtimeProperty("ModSettings.displayName", "Junk Shops & Kiosks")
     @runtimeProperty("ModSettings.description", "Pawnbrokers, kiosks, and black market dealers (e.g. Michał Kiciński in Dogtown Stadium).")
     public let enableJunk: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Vendor Availability")
-    @runtimeProperty("ModSettings.category.order", "5")
+    @runtimeProperty("ModSettings.category.order", "4")
     @runtimeProperty("ModSettings.displayName", "Pharmacies / Medpoints")
     @runtimeProperty("ModSettings.description", "Neighborhood drugstores, med vendors, and medical clinics.")
-    public let enableMedical: Bool = false;
+    public let enableMedical: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Vendor Availability")
-    @runtimeProperty("ModSettings.category.order", "5")
+    @runtimeProperty("ModSettings.category.order", "4")
     @runtimeProperty("ModSettings.displayName", "Food & Bars")
     @runtimeProperty("ModSettings.description", "Diners, street noodles, and nightlife bars (e.g. Afterlife, El Coyote Cojo).")
     public let enableFood: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Vendor Availability")
-    @runtimeProperty("ModSettings.category.order", "5")
+    @runtimeProperty("ModSettings.category.order", "4")
     @runtimeProperty("ModSettings.displayName", "Clothing Stores")
     @runtimeProperty("ModSettings.description", "Apparel boutiques and thread shops (e.g. Jinguji, Stylishly).")
-    public let enableClothing: Bool = false;
+    public let enableClothing: Bool = true;
 
     public func GetPerkShardPrice() -> Int32 {
         if Equals(this.pricePreset, PAFSPricePreset.Casual) {
@@ -439,9 +476,6 @@ public class PAFSSettings extends ScriptableSystem {
     }
 
     public static func IsNetrunnerVendor(vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
-        if Equals(vendorType, gamedataVendorType.TechJunk) {
-            return true;
-        }
         if vendorID == t"Vendors.wat_kab_netrunner_01" ||
            vendorID == t"Vendors.wat_lch_netrunner_01" ||
            vendorID == t"Vendors.wbr_jpn_netrunner_01" ||
@@ -454,9 +488,7 @@ public class PAFSSettings extends ScriptableSystem {
            vendorID == t"Vendors.wat_kab_techstore_01" ||
            vendorID == t"Vendors.wbr_jpn_techstore_01" ||
            vendorID == t"Vendors.std_arr_techstore_01" ||
-           vendorID == t"Vendors.std_rcr_techstore_01" ||
-           vendorID == t"Vendors.Tech_Junk" ||
-           vendorID == t"Vendors.Tech_Junk_EP1" {
+           vendorID == t"Vendors.std_rcr_techstore_01" {
             return true;
         }
         return false;
@@ -498,10 +530,8 @@ public class PAFSSettings extends ScriptableSystem {
         if Equals(type, gamedataVendorType.Clothing) || Equals(type, gamedataVendorType.Clothes) || Equals(type, gamedataVendorType.Armorsmith) {
             return this.enableClothing;
         }
-        if Equals(type, gamedataVendorType.DropPoint) || Equals(type, gamedataVendorType.VendingMachine) {
-            return false;
-        }
-        return true;
+        // Unmapped vendor types (DropPoint, VendingMachine, Glamdoc, Invalid) remain disabled
+        return false;
     }
 
     public func IsVendorRecordEnabled(vendorID: TweakDBID, type: gamedataVendorType) -> Bool {
@@ -522,40 +552,30 @@ public class PAFSSettings extends ScriptableSystem {
         return this.IsVendorTypeEnabled(type);
     }
 
+    private func IsNeuralShardVendorAllowed(enabled: Bool, distribution: PAFSNeuralDistribution, vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
+        if !enabled || !this.IsVendorRecordEnabled(vendorID, vendorType) {
+            return false;
+        }
+        if Equals(distribution, PAFSNeuralDistribution.AllVendors) {
+            return true;
+        }
+        // Exclude food/drink stalls, pharmacies, and clothing stores from stocking neural progression shards
+        return !(Equals(vendorType, gamedataVendorType.Food) ||
+                 Equals(vendorType, gamedataVendorType.Drinks) ||
+                 Equals(vendorType, gamedataVendorType.GrilledFood) ||
+                 Equals(vendorType, gamedataVendorType.PackedFood) ||
+                 Equals(vendorType, gamedataVendorType.Medical) ||
+                 Equals(vendorType, gamedataVendorType.Clothing) ||
+                 Equals(vendorType, gamedataVendorType.Clothes) ||
+                 Equals(vendorType, gamedataVendorType.Armorsmith));
+    }
+
     public func IsPerkShardVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
-        if !this.enablePerkShards {
-            return false;
-        }
-        if !this.IsVendorRecordEnabled(vendorID, vendorType) {
-            return false;
-        }
-        // Exclude food/drink stalls and pharmacies from stocking neural progression perk shards
-        if Equals(vendorType, gamedataVendorType.Food) ||
-           Equals(vendorType, gamedataVendorType.Drinks) ||
-           Equals(vendorType, gamedataVendorType.GrilledFood) ||
-           Equals(vendorType, gamedataVendorType.PackedFood) ||
-           Equals(vendorType, gamedataVendorType.Medical) {
-            return false;
-        }
-        return true;
+        return this.IsNeuralShardVendorAllowed(this.enablePerkShards, this.perkDistribution, vendorID, vendorType);
     }
 
     public func IsAttributeShardVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
-        if !this.enableAttributeShards {
-            return false;
-        }
-        if !this.IsVendorRecordEnabled(vendorID, vendorType) {
-            return false;
-        }
-        // Exclude food/drink stalls and pharmacies from stocking neural progression attribute shards
-        if Equals(vendorType, gamedataVendorType.Food) ||
-           Equals(vendorType, gamedataVendorType.Drinks) ||
-           Equals(vendorType, gamedataVendorType.GrilledFood) ||
-           Equals(vendorType, gamedataVendorType.PackedFood) ||
-           Equals(vendorType, gamedataVendorType.Medical) {
-            return false;
-        }
-        return true;
+        return this.IsNeuralShardVendorAllowed(this.enableAttributeShards, this.attributeDistribution, vendorID, vendorType);
     }
 
     public func IsCWCapacityVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType, gi: GameInstance) -> Bool {
@@ -606,13 +626,12 @@ public class PAFSSettings extends ScriptableSystem {
         if Equals(this.ramDistribution, PAFSRAMDistribution.AllVendors) {
             return true;
         }
+        let isNet: Bool = ((PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && !PAFSSettings.IsMeleeTrainerVendor(vendorID)) || vendorID == t"Vendors.cz_stadium_junk_01_michal_k";
         if Equals(this.ramDistribution, PAFSRAMDistribution.RipperdocsAndNetrunners) {
-            let isNet: Bool = (PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && this.enableNetrunners;
-            let isRip: Bool = (Equals(vendorType, gamedataVendorType.RipperDoc) || vendorID == t"Vendors.cz_stadium_junk_01_michal_k") && this.enableRipperdocs;
-            return isNet || isRip;
+            return isNet || Equals(vendorType, gamedataVendorType.RipperDoc);
         }
-        // Default: Netrunners & Skill Trainers Only (includes Michal Kiciński)
-        return (PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && this.enableNetrunners;
+        // Default: Netrunners & Dogtown Stadium Only
+        return isNet;
     }
 
     public func IsHealthFoodVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType, gi: GameInstance) -> Bool {
@@ -683,7 +702,7 @@ public class PAFSSettings extends ScriptableSystem {
         let isNetrunner: Bool = (PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && !isMelee;
         let isGunsmith: Bool = Equals(vendorType, gamedataVendorType.Gunsmith);
         let isMedical: Bool = Equals(vendorType, gamedataVendorType.Medical);
-        let isJunk: Bool = Equals(vendorType, gamedataVendorType.Junk) || Equals(vendorType, gamedataVendorType.Market) || Equals(vendorType, gamedataVendorType.Kiosk);
+        let isJunk: Bool = Equals(vendorType, gamedataVendorType.Junk) || Equals(vendorType, gamedataVendorType.TechJunk) || Equals(vendorType, gamedataVendorType.Market) || Equals(vendorType, gamedataVendorType.Kiosk);
 
         if Equals(this.skillDistribution, PAFSSkillDistribution.RipperdocsAndNetrunners) {
             return isRipper || isNetrunner;
@@ -844,6 +863,14 @@ public class PAFSSettings extends ScriptableSystem {
         if tdbID == t"Items.PAFS_HeadhunterShard" { prof = gamedataProficiencyType.CoolSkill; skillName = "Headhunter"; xp = 1000; return true; }
 
         return false;
+    }
+
+    public static func ClampShardsToHeadroom(current: Float, cap: Float, bonusPerShard: Int32, maxQty: Int32) -> Int32 {
+        if bonusPerShard <= 0 || current >= cap {
+            return 1;
+        }
+        let needed: Int32 = CeilF((cap - current) / Cast<Float>(bonusPerShard));
+        return Clamp(needed, 1, maxQty);
     }
 
     public static func Get(gi: GameInstance) -> ref<PAFSSettings> {
@@ -1384,4 +1411,103 @@ public func CompleteAction(gameInstance: GameInstance) -> Void {
             player.SetWarningMessage(notification_Message, SimpleMessageType.Neutral);
         }
     }
+}
+
+// -----------------------------------------------------------------
+// Vendor Quantity Picker Hard-Cap Clamp
+// -----------------------------------------------------------------
+@wrapMethod(FullscreenVendorGameController)
+private func GetMaxQuantity(item: wref<UIInventoryItem>, opt isPlayerItem: Bool, opt isBuybackStack: Bool) -> Int32 {
+    let maxQty: Int32 = wrappedMethod(item, isPlayerItem, isBuybackStack);
+    if isPlayerItem || isBuybackStack || maxQty <= 1 {
+        return maxQty;
+    }
+    if !IsDefined(this.m_vendorUserData) || IsDefined(this.m_storageUserData) {
+        return maxQty;
+    }
+    if !IsDefined(item) || !IsDefined(this.m_player) {
+        return maxQty;
+    }
+
+    let gi: GameInstance = this.m_player.GetGame();
+    let settings: ref<PAFSSettings> = PAFSSettings.Get(gi);
+    if !IsDefined(settings) {
+        return maxQty;
+    }
+
+    let tdbID: TweakDBID = item.GetTweakDBID();
+    let playerID: StatsObjectID = Cast<StatsObjectID>(this.m_player.GetEntityID());
+
+    if tdbID == t"Items.PAFS_CyberwareCapacityShard" {
+        let statsSystem: ref<StatsSystem> = GameInstance.GetStatsSystem(gi);
+        if IsDefined(statsSystem) {
+            let currentCap: Float = statsSystem.GetStatValue(playerID, gamedataStatType.Humanity);
+            return PAFSSettings.ClampShardsToHeadroom(currentCap, 450.0, settings.cwCapacityBonus, maxQty);
+        }
+        return maxQty;
+    }
+
+    if tdbID == t"Items.PAFS_RAMShard" {
+        let statsSystem: ref<StatsSystem> = GameInstance.GetStatsSystem(gi);
+        if IsDefined(statsSystem) {
+            let currentRAM: Float = statsSystem.GetStatValue(playerID, gamedataStatType.Memory);
+            return PAFSSettings.ClampShardsToHeadroom(currentRAM, Cast<Float>(settings.ramCap), settings.ramBonus, maxQty);
+        }
+        return maxQty;
+    }
+
+    if PAFSSettings.IsPAFSSkillShard(tdbID) {
+        let profType: gamedataProficiencyType = gamedataProficiencyType.StrengthSkill;
+        let skillName: String = "";
+        let xpPerShard: Int32 = 1000;
+        if !PAFSSettings.GetSkillShardData(tdbID, profType, skillName, xpPerShard) || xpPerShard <= 0 {
+            xpPerShard = settings.GetSkillShardXP();
+        }
+        if xpPerShard <= 0 {
+            return maxQty;
+        }
+
+        let pds: ref<PlayerDevelopmentSystem> = GameInstance.GetScriptableSystemsContainer(gi).Get(n"PlayerDevelopmentSystem") as PlayerDevelopmentSystem;
+        if !IsDefined(pds) {
+            return maxQty;
+        }
+
+        let curLvl: Int32 = pds.GetProficiencyLevel(this.m_player, profType);
+        if curLvl >= 60 {
+            return 1;
+        }
+
+        let totalXP: Int32 = pds.GetRemainingExpForLevelUp(this.m_player, profType);
+        if totalXP <= 0 {
+            return 1;
+        }
+
+        let maxNeededXP: Int32 = maxQty * xpPerShard;
+        if curLvl < 59 && totalXP < maxNeededXP {
+            let profRecord: wref<Proficiency_Record> = RPGManager.GetProficiencyRecord(profType);
+            let statsDataSys: ref<StatsDataSystem> = GameInstance.GetStatsDataSystem(gi);
+            if !IsDefined(profRecord) || !IsDefined(statsDataSys) {
+                return maxQty;
+            }
+            let curveSet: CName = profRecord.CurveSetName();
+            let colName: CName = profRecord.CurveName();
+            if Equals(curveSet, n"") || Equals(colName, n"") {
+                return maxQty;
+            }
+            let nextLvl: Int32 = curLvl + 2;
+            while nextLvl <= 60 && totalXP < maxNeededXP {
+                let stepXP: Int32 = Cast<Int32>(statsDataSys.GetValueFromCurve(curveSet, Cast<Float>(nextLvl), colName));
+                if stepXP <= 0 {
+                    return maxQty;
+                }
+                totalXP += stepXP;
+                nextLvl += 1;
+            }
+        }
+
+        let needed: Int32 = CeilF(Cast<Float>(totalXP) / Cast<Float>(xpPerShard));
+        return Clamp(needed, 1, maxQty);
+    }
+
+    return maxQty;
 }
