@@ -54,7 +54,7 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.category", "Quick Presets")
     @runtimeProperty("ModSettings.category.order", "1")
     @runtimeProperty("ModSettings.displayName", "Price Preset")
-    @runtimeProperty("ModSettings.description", "Quick economy scale (Casual, Balanced, Expensive) . Select 'Custom' to use sliders below.")
+    @runtimeProperty("ModSettings.description", "Quick economy scale (Casual, Balanced, Expensive). Select 'Custom' to use sliders below.")
     @runtimeProperty("ModSettings.displayValues.Casual", "Casual Preset")
     @runtimeProperty("ModSettings.displayValues.Balanced", "Balanced Preset (Default)")
     @runtimeProperty("ModSettings.displayValues.Expensive", "Expensive Preset")
@@ -114,10 +114,11 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.max", "100000")
     public let healthFoodPrice: Int32 = 10000;
 
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Advanced Prices")
     @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "RAM Shard Price")
-    @runtimeProperty("ModSettings.description", "Price in E$ for Cyberware RAM Shard (+1 Max RAM). (Custom preset only)")
+    @runtimeProperty("ModSettings.description", "Price in E$ for Cyberware RAM Shard. (Custom preset only)")
     @runtimeProperty("ModSettings.step", "1000")
     @runtimeProperty("ModSettings.min", "0")
     @runtimeProperty("ModSettings.max", "150000")
@@ -188,7 +189,7 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.category", "Item Availability")
     @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Cyberware RAM Shards")
-    @runtimeProperty("ModSettings.description", "Stock Cyberware RAM shards (+1 Max RAM) in shops. Stops selling when cap is reached.")
+    @runtimeProperty("ModSettings.description", "Stock Cyberware RAM shards in shops. Stops selling when cap is reached.")
     public let enableRAMShards: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
@@ -264,7 +265,7 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.category", "Skill Progression Shards")
     @runtimeProperty("ModSettings.category.order", "4")
     @runtimeProperty("ModSettings.displayName", "Skill Shard Distribution")
-    @runtimeProperty("ModSettings.description", "Specialized: Guns & Melee vendors stock combat skills | Rippers : chrome | Netrunners : hacks | Meds : stims | All 5 in Dogtown.")
+    @runtimeProperty("ModSettings.description", "Specialized: Guns & Melee vendors stock combat skills | Rippers: chrome | Netrunners: hacks | Meds: stims | All 5 in Dogtown.")
     @runtimeProperty("ModSettings.displayValues.Specialized", "Specialized Vendors (Lore-Friendly)")
     @runtimeProperty("ModSettings.displayValues.RipperdocsAndNetrunners", "Ripperdocs & Netrunners Only")
     @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
@@ -462,9 +463,6 @@ public class PAFSSettings extends ScriptableSystem {
     }
 
     public static func IsNetrunnerVendor(vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
-        if Equals(vendorType, gamedataVendorType.TechJunk) {
-            return true;
-        }
         if vendorID == t"Vendors.wat_kab_netrunner_01" ||
            vendorID == t"Vendors.wat_lch_netrunner_01" ||
            vendorID == t"Vendors.wbr_jpn_netrunner_01" ||
@@ -477,9 +475,7 @@ public class PAFSSettings extends ScriptableSystem {
            vendorID == t"Vendors.wat_kab_techstore_01" ||
            vendorID == t"Vendors.wbr_jpn_techstore_01" ||
            vendorID == t"Vendors.std_arr_techstore_01" ||
-           vendorID == t"Vendors.std_rcr_techstore_01" ||
-           vendorID == t"Vendors.Tech_Junk" ||
-           vendorID == t"Vendors.Tech_Junk_EP1" {
+           vendorID == t"Vendors.std_rcr_techstore_01" {
             return true;
         }
         return false;
@@ -521,10 +517,8 @@ public class PAFSSettings extends ScriptableSystem {
         if Equals(type, gamedataVendorType.Clothing) || Equals(type, gamedataVendorType.Clothes) || Equals(type, gamedataVendorType.Armorsmith) {
             return this.enableClothing;
         }
-        if Equals(type, gamedataVendorType.DropPoint) || Equals(type, gamedataVendorType.VendingMachine) {
-            return false;
-        }
-        return true;
+        // Unmapped vendor types (DropPoint, VendingMachine, Glamdoc, Invalid) remain disabled
+        return false;
     }
 
     public func IsVendorRecordEnabled(vendorID: TweakDBID, type: gamedataVendorType) -> Bool {
@@ -616,13 +610,12 @@ public class PAFSSettings extends ScriptableSystem {
         if Equals(this.ramDistribution, PAFSRAMDistribution.AllVendors) {
             return true;
         }
+        let isNet: Bool = ((PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && !PAFSSettings.IsMeleeTrainerVendor(vendorID)) || vendorID == t"Vendors.cz_stadium_junk_01_michal_k";
         if Equals(this.ramDistribution, PAFSRAMDistribution.RipperdocsAndNetrunners) {
-            let isNet: Bool = (PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && this.enableNetrunners;
-            let isRip: Bool = (Equals(vendorType, gamedataVendorType.RipperDoc) || vendorID == t"Vendors.cz_stadium_junk_01_michal_k") && this.enableRipperdocs;
-            return isNet || isRip;
+            return isNet || Equals(vendorType, gamedataVendorType.RipperDoc);
         }
-        // Default: Netrunners & Skill Trainers Only (includes Michal Kiciński)
-        return (PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && this.enableNetrunners;
+        // Default: Netrunners & Dogtown Stadium Only
+        return isNet;
     }
 
     public func IsHealthFoodVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType, gi: GameInstance) -> Bool {
@@ -693,7 +686,7 @@ public class PAFSSettings extends ScriptableSystem {
         let isNetrunner: Bool = (PAFSSettings.IsNetrunnerVendor(vendorID, vendorType) || Equals(vendorType, gamedataVendorType.SkillTrainer)) && !isMelee;
         let isGunsmith: Bool = Equals(vendorType, gamedataVendorType.Gunsmith);
         let isMedical: Bool = Equals(vendorType, gamedataVendorType.Medical);
-        let isJunk: Bool = Equals(vendorType, gamedataVendorType.Junk) || Equals(vendorType, gamedataVendorType.Market) || Equals(vendorType, gamedataVendorType.Kiosk);
+        let isJunk: Bool = Equals(vendorType, gamedataVendorType.Junk) || Equals(vendorType, gamedataVendorType.TechJunk) || Equals(vendorType, gamedataVendorType.Market) || Equals(vendorType, gamedataVendorType.Kiosk);
 
         if Equals(this.skillDistribution, PAFSSkillDistribution.RipperdocsAndNetrunners) {
             return isRipper || isNetrunner;
