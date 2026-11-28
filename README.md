@@ -68,7 +68,7 @@ Configure which stores carry specific items or choose a lore-accurate distributi
 ---
 
 ### 3. Dynamic HUD Feedback & Multi-Purchase Support
-* **Multi-Stack Purchases:** Buy 1, 5, or 20 shards in bulk; the mod atomically removes the items from your backpack and applies the points sequentially on the exact same frame.
+* **Multi-Stack Purchases:** Buy 1, 5, or 20 shards in bulk (with the buy slider automatically clamped to remaining Capacity, RAM, and Level 60 headroom); the mod atomically removes the items from your backpack and applies the points sequentially on the exact same frame.
 * **Scaled HUD Notifications:** The on-screen popup dynamically calculates and displays the exact total bonus gained (e.g., buying 3 Health Foods displays `+21 Max Health`; buying 5 Tier 2 shards displays `+5,000 XP`).
 * **Zero Inventory Clutter:** Consumables apply immediately upon purchase, preventing ghost items, duplicate entries, or backpack clutter.
 
