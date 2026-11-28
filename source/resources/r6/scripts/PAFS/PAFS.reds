@@ -138,7 +138,7 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.category", "Item Availability")
     @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Perk Shard Distribution")
-    @runtimeProperty("ModSettings.description", "Excludes Food & Medical: All enabled shops except diners, bars, and pharmacies. | All Enabled: All merchant categories enabled in Category 5.")
+    @runtimeProperty("ModSettings.description", "Excludes Food, Medical & Clothing: Combat, Ripperdocs, Netrunners & Junk only. | All Enabled: All merchant categories enabled in Category 5.")
     @runtimeProperty("ModSettings.displayValues.LoreFriendly", "Standard Shops (Recommended)")
     @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
     public let perkDistribution: PAFSNeuralDistribution = PAFSNeuralDistribution.LoreFriendly;
@@ -154,7 +154,7 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.category", "Item Availability")
     @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Attribute Shard Distribution")
-    @runtimeProperty("ModSettings.description", "Excludes Food & Medical: All enabled shops except diners, bars, and pharmacies. | All Enabled: All merchant categories enabled in Category 5.")
+    @runtimeProperty("ModSettings.description", "Excludes Food, Medical & Clothing: Combat, Ripperdocs, Netrunners & Junk only. | All Enabled: All merchant categories enabled in Category 5.")
     @runtimeProperty("ModSettings.displayValues.LoreFriendly", "Standard Shops (Recommended)")
     @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
     public let attributeDistribution: PAFSNeuralDistribution = PAFSNeuralDistribution.LoreFriendly;
@@ -307,7 +307,7 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.category.order", "5")
     @runtimeProperty("ModSettings.displayName", "Pharmacies / Medpoints")
     @runtimeProperty("ModSettings.description", "Neighborhood drugstores, med vendors, and medical clinics.")
-    public let enableMedical: Bool = false;
+    public let enableMedical: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Vendor Availability")
@@ -321,7 +321,7 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.category.order", "5")
     @runtimeProperty("ModSettings.displayName", "Clothing Stores")
     @runtimeProperty("ModSettings.description", "Apparel boutiques and thread shops (e.g. Jinguji, Stylishly).")
-    public let enableClothing: Bool = false;
+    public let enableClothing: Bool = true;
 
     public func GetPerkShardPrice() -> Int32 {
         if Equals(this.pricePreset, PAFSPricePreset.Casual) {
@@ -546,12 +546,15 @@ public class PAFSSettings extends ScriptableSystem {
         if Equals(distribution, PAFSNeuralDistribution.AllVendors) {
             return true;
         }
-        // Exclude food/drink stalls and pharmacies from stocking neural progression shards
+        // Exclude food/drink stalls, pharmacies, and clothing stores from stocking neural progression shards
         return !(Equals(vendorType, gamedataVendorType.Food) ||
                  Equals(vendorType, gamedataVendorType.Drinks) ||
                  Equals(vendorType, gamedataVendorType.GrilledFood) ||
                  Equals(vendorType, gamedataVendorType.PackedFood) ||
-                 Equals(vendorType, gamedataVendorType.Medical));
+                 Equals(vendorType, gamedataVendorType.Medical) ||
+                 Equals(vendorType, gamedataVendorType.Clothing) ||
+                 Equals(vendorType, gamedataVendorType.Clothes) ||
+                 Equals(vendorType, gamedataVendorType.Armorsmith));
     }
 
     public func IsPerkShardVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
