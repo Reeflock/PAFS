@@ -38,14 +38,18 @@ Items.PAFS_AttributeShard:
     - skillbook
     - SkipActivityLogOnRemove
     - DontShowLooted
-    - PerkSkillbook
-    - LargeSkillbook
 
 # 4. Custom Permanent Health Food
 Items.PAFS_HealthFood:
   $base: Items.PermanentHealthFood
   isSingleInstance: True
+  localizedDescription: LocKey#93725
+  OnEquip: []
+  OnAttach: []
+  OnLooted: []
   effectors: []
+  statModifiers: []
+  statModifierGroups: []
   tags:
     - Preload
     - Consumable
