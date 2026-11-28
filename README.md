@@ -50,6 +50,9 @@ Configure which stores carry specific items or choose a lore-accurate distributi
     * *Black Market Dealer (Michał Kiciński in Dogtown Stadium):* Stocks all 5 skill shards!
   * **Ripperdocs & Netrunners Only:** Concentrates progression items in tech and cyber clinics.
   * **All Enabled PAFS Vendors:** Stocks available skills everywhere PAFS items appear.
+* **Perk & Attribute Shard Distribution:**
+  * **Standard Shops (Recommended - Default):** Sold across all enabled PAFS vendors except diners, food/drink stalls, and pharmacies.
+  * **All Enabled PAFS Vendors:** Sold at every enabled merchant category in Category 5 (including Food & Medical).
 * **Cyberware Capacity Distribution:**
   * **Ripperdocs Only (Recommended - Default):** Restricts capacity shards to Ripperdoc clinics and the Dogtown Stadium dealer.
   * **All Enabled PAFS Vendors:** Sold at all enabled stores.
@@ -150,7 +153,7 @@ Open Cyberpunk 2077 $\rightarrow$ Pause Menu $\rightarrow$ **Mod Settings** $\ri
 
 * **Category 1: Quick Presets** — `Casual`, `Balanced (Default)`, `Expensive`, or `Custom`.
 * **Category 2: Advanced Prices** — Individual price sliders (0 to 150,000 E$) for all 6 item categories when preset is set to `Custom`.
-* **Category 3: Item Availability** — Independent toggles for Perk Shards, Attribute Shards, Capacity Shards (with distribution & bonus sliders), Cyberware RAM Shards (with distribution, bonus, and cap sliders), and Permanent Health Food (with distribution selector).
+* **Category 3: Item Availability** — Independent toggles and distribution selectors for Perk Shards, Attribute Shards, Capacity Shards (with bonus slider), Cyberware RAM Shards (with bonus and cap sliders), and Permanent Health Food.
 * **Category 4: Skill Progression Shards** — Master toggle, Tier selection (T1 through T5), and Distribution mode (`Specialized`, `Ripperdocs & Netrunners`, `All Vendors`).
 * **Category 5: Vendor Availability** — Granular vendor toggles: Weapons, Ripperdocs, Netrunners & Trainers, Junk Shops & Kiosks, Food & Bars (enabled by default), Pharmacies, and Clothing Stores.
 

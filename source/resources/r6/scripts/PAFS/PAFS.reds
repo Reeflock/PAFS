@@ -41,6 +41,11 @@ public enum PAFSFoodDistribution {
     AllVendors = 2
 }
 
+public enum PAFSNeuralDistribution {
+    LoreFriendly = 0,
+    AllVendors = 1
+}
+
 public class PAFSSettings extends ScriptableSystem {
     // -------------------------------------------------------------
     // Category 1: Quick Presets
@@ -131,9 +136,27 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
     @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.displayName", "Perk Shard Distribution")
+    @runtimeProperty("ModSettings.description", "Excludes Food & Medical: All enabled shops except diners, bars, and pharmacies. | All Enabled: All merchant categories enabled in Category 5.")
+    @runtimeProperty("ModSettings.displayValues.LoreFriendly", "Standard Shops (Recommended)")
+    @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
+    public let perkDistribution: PAFSNeuralDistribution = PAFSNeuralDistribution.LoreFriendly;
+
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Item Availability")
+    @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Attribute Point Shards")
     @runtimeProperty("ModSettings.description", "Stock +1 Attribute Point shards in shops. Learned instantly upon purchase.")
     public let enableAttributeShards: Bool = true;
+
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Item Availability")
+    @runtimeProperty("ModSettings.category.order", "3")
+    @runtimeProperty("ModSettings.displayName", "Attribute Shard Distribution")
+    @runtimeProperty("ModSettings.description", "Excludes Food & Medical: All enabled shops except diners, bars, and pharmacies. | All Enabled: All merchant categories enabled in Category 5.")
+    @runtimeProperty("ModSettings.displayValues.LoreFriendly", "Standard Shops (Recommended)")
+    @runtimeProperty("ModSettings.displayValues.AllVendors", "All Enabled PAFS Vendors")
+    public let attributeDistribution: PAFSNeuralDistribution = PAFSNeuralDistribution.LoreFriendly;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
@@ -522,40 +545,27 @@ public class PAFSSettings extends ScriptableSystem {
         return this.IsVendorTypeEnabled(type);
     }
 
+    private func IsNeuralShardVendorAllowed(enabled: Bool, distribution: PAFSNeuralDistribution, vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
+        if !enabled || !this.IsVendorRecordEnabled(vendorID, vendorType) {
+            return false;
+        }
+        if Equals(distribution, PAFSNeuralDistribution.AllVendors) {
+            return true;
+        }
+        // Exclude food/drink stalls and pharmacies from stocking neural progression shards
+        return !(Equals(vendorType, gamedataVendorType.Food) ||
+                 Equals(vendorType, gamedataVendorType.Drinks) ||
+                 Equals(vendorType, gamedataVendorType.GrilledFood) ||
+                 Equals(vendorType, gamedataVendorType.PackedFood) ||
+                 Equals(vendorType, gamedataVendorType.Medical));
+    }
+
     public func IsPerkShardVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
-        if !this.enablePerkShards {
-            return false;
-        }
-        if !this.IsVendorRecordEnabled(vendorID, vendorType) {
-            return false;
-        }
-        // Exclude food/drink stalls and pharmacies from stocking neural progression perk shards
-        if Equals(vendorType, gamedataVendorType.Food) ||
-           Equals(vendorType, gamedataVendorType.Drinks) ||
-           Equals(vendorType, gamedataVendorType.GrilledFood) ||
-           Equals(vendorType, gamedataVendorType.PackedFood) ||
-           Equals(vendorType, gamedataVendorType.Medical) {
-            return false;
-        }
-        return true;
+        return this.IsNeuralShardVendorAllowed(this.enablePerkShards, this.perkDistribution, vendorID, vendorType);
     }
 
     public func IsAttributeShardVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType) -> Bool {
-        if !this.enableAttributeShards {
-            return false;
-        }
-        if !this.IsVendorRecordEnabled(vendorID, vendorType) {
-            return false;
-        }
-        // Exclude food/drink stalls and pharmacies from stocking neural progression attribute shards
-        if Equals(vendorType, gamedataVendorType.Food) ||
-           Equals(vendorType, gamedataVendorType.Drinks) ||
-           Equals(vendorType, gamedataVendorType.GrilledFood) ||
-           Equals(vendorType, gamedataVendorType.PackedFood) ||
-           Equals(vendorType, gamedataVendorType.Medical) {
-            return false;
-        }
-        return true;
+        return this.IsNeuralShardVendorAllowed(this.enableAttributeShards, this.attributeDistribution, vendorID, vendorType);
     }
 
     public func IsCWCapacityVendorAllowed(vendorID: TweakDBID, vendorType: gamedataVendorType, gi: GameInstance) -> Bool {
