@@ -243,6 +243,14 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
     @runtimeProperty("ModSettings.category.order", "2")
+    @runtimeProperty("ModSettings.displayName", "Enforce RAM Cap")
+    @runtimeProperty("ModSettings.description", "Stop selling and clamp bonus at the RAM Hard-Cap limit. Disable to allow unlimited RAM.")
+    @runtimeProperty("ModSettings.dependency", "enableRAMShards")
+    public let enforceRAMCap: Bool = true;
+
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Item Availability")
+    @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Permanent Health Food")
     @runtimeProperty("ModSettings.description", "Stock Permanent Health Food (+7 Max Health) in shops.")
     public let enableHealthFood: Bool = true;
@@ -619,13 +627,15 @@ public class PAFSSettings extends ScriptableSystem {
         if !this.enableRAMShards {
             return false;
         }
-        let player: ref<PlayerPuppet> = GetPlayer(gi);
-        if IsDefined(player) {
-            let statsSys: ref<StatsSystem> = GameInstance.GetStatsSystem(gi);
-            if IsDefined(statsSys) {
-                let currentRAM: Float = statsSys.GetStatValue(Cast<StatsObjectID>(player.GetEntityID()), gamedataStatType.Memory);
-                if currentRAM >= Cast<Float>(this.ramCap) {
-                    return false; // Hard cap reached: Stop selling RAM Shards!
+        if this.enforceRAMCap {
+            let player: ref<PlayerPuppet> = GetPlayer(gi);
+            if IsDefined(player) {
+                let statsSys: ref<StatsSystem> = GameInstance.GetStatsSystem(gi);
+                if IsDefined(statsSys) {
+                    let currentRAM: Float = statsSys.GetStatValue(Cast<StatsObjectID>(player.GetEntityID()), gamedataStatType.Memory);
+                    if currentRAM >= Cast<Float>(this.ramCap) {
+                        return false; // Hard cap reached: Stop selling RAM Shards!
+                    }
                 }
             }
         }
@@ -1269,9 +1279,11 @@ protected cb func OnItemAddedToInventory(evt: ref<ItemAddedEvent>) -> Bool {
             let settings: ref<PAFSSettings> = PAFSSettings.Get(this.GetGame());
             let bonusPerShard: Float = 1.0;
             let maxCap: Float = 50.0;
+            let enforceCap: Bool = true;
             if IsDefined(settings) {
                 bonusPerShard = Cast<Float>(settings.ramBonus);
                 maxCap = Cast<Float>(settings.ramCap);
+                enforceCap = settings.enforceRAMCap;
             }
 
             let statsSystem: ref<StatsSystem> = GameInstance.GetStatsSystem(this.GetGame());
@@ -1280,9 +1292,9 @@ protected cb func OnItemAddedToInventory(evt: ref<ItemAddedEvent>) -> Bool {
                 currentRAM = statsSystem.GetStatValue(Cast<StatsObjectID>(this.GetEntityID()), gamedataStatType.Memory);
             }
 
-            if bonusPerShard > 0.0 && currentRAM < maxCap {
+            if bonusPerShard > 0.0 && (!enforceCap || currentRAM < maxCap) {
                 let totalBonus: Float = bonusPerShard * Cast<Float>(count);
-                if (currentRAM + totalBonus) > maxCap {
+                if enforceCap && (currentRAM + totalBonus) > maxCap {
                     totalBonus = maxCap - currentRAM;
                 }
 
@@ -1298,11 +1310,11 @@ protected cb func OnItemAddedToInventory(evt: ref<ItemAddedEvent>) -> Bool {
                     shardName = "RAM Upgrade";
                 }
                 let notification_Message: String = shardName + "\n+" + ToString(bonusInt) + " Max RAM";
-                if (currentRAM + totalBonus) >= maxCap {
+                if enforceCap && (currentRAM + totalBonus) >= maxCap {
                     notification_Message = notification_Message + " (Max " + ToString(Cast<Int32>(maxCap)) + " Reached)";
                 }
                 this.SetWarningMessage(notification_Message, SimpleMessageType.Neutral);
-            } else if currentRAM >= maxCap {
+            } else if enforceCap && currentRAM >= maxCap {
                 let shardName: String = GetLocalizedTextByKey(TweakDBInterface.GetItemRecord(tdbID).DisplayName());
                 if StrLen(shardName) == 0 {
                     shardName = "RAM Upgrade";
@@ -1472,6 +1484,9 @@ private func GetMaxQuantity(item: wref<UIInventoryItem>, opt isPlayerItem: Bool,
     }
 
     if tdbID == t"Items.PAFS_RAMShard" {
+        if !settings.enforceRAMCap {
+            return maxQty;
+        }
         let statsSystem: ref<StatsSystem> = GameInstance.GetStatsSystem(gi);
         if IsDefined(statsSystem) {
             let currentRAM: Float = statsSystem.GetStatValue(playerID, gamedataStatType.Memory);
