@@ -168,7 +168,7 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.category", "Item Availability")
     @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Cyberware Capacity Shards")
-    @runtimeProperty("ModSettings.description", "Stock Cyberware Capacity shards in shops. Stops selling when 450 cap is reached.")
+    @runtimeProperty("ModSettings.description", "Stock Cyberware Capacity shards in shops. Stops selling when cap is reached.")
     public let enableCWCapacityShards: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
@@ -185,12 +185,20 @@ public class PAFSSettings extends ScriptableSystem {
     @runtimeProperty("ModSettings.category", "Item Availability")
     @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Capacity Bonus per Shard")
-    @runtimeProperty("ModSettings.description", "Capacity granted per shard (+1 to +25). Clamped at 450 cap.")
+    @runtimeProperty("ModSettings.description", "Capacity granted per shard (+1 to +25). Clamped at cap when enforced.")
     @runtimeProperty("ModSettings.step", "1")
     @runtimeProperty("ModSettings.min", "1")
     @runtimeProperty("ModSettings.max", "25")
     @runtimeProperty("ModSettings.dependency", "enableCWCapacityShards")
     public let cwCapacityBonus: Int32 = 5;
+
+    @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
+    @runtimeProperty("ModSettings.category", "Item Availability")
+    @runtimeProperty("ModSettings.category.order", "2")
+    @runtimeProperty("ModSettings.displayName", "Enable Cyberware Capacity limit")
+    @runtimeProperty("ModSettings.description", "Stop selling and clamp bonus at the game's Humanity cap (auto-detects cap mods). Disable as a fallback.")
+    @runtimeProperty("ModSettings.dependency", "enableCWCapacityShards")
+    public let enforceCWCap: Bool = true;
 
     @runtimeProperty("ModSettings.mod", "PAFS - Perks & Attributes for Sale")
     @runtimeProperty("ModSettings.category", "Item Availability")
@@ -582,13 +590,15 @@ public class PAFSSettings extends ScriptableSystem {
         if !this.enableCWCapacityShards {
             return false;
         }
-        let player: ref<PlayerPuppet> = GetPlayer(gi);
-        if IsDefined(player) {
-            let statsSys: ref<StatsSystem> = GameInstance.GetStatsSystem(gi);
-            if IsDefined(statsSys) {
-                let capacity: Float = statsSys.GetStatValue(Cast<StatsObjectID>(player.GetEntityID()), gamedataStatType.Humanity);
-                if capacity >= 450.0 {
-                    return false; // Hard cap reached: Stop selling Cyberware Capacity Shards!
+        if this.enforceCWCap {
+            let player: ref<PlayerPuppet> = GetPlayer(gi);
+            if IsDefined(player) {
+                let statsSys: ref<StatsSystem> = GameInstance.GetStatsSystem(gi);
+                if IsDefined(statsSys) {
+                    let capacity: Float = statsSys.GetStatValue(Cast<StatsObjectID>(player.GetEntityID()), gamedataStatType.Humanity);
+                    if capacity >= PAFSSettings.GetCWCapacityCap() {
+                        return false; // Hard cap reached: Stop selling Cyberware Capacity Shards!
+                    }
                 }
             }
         }
@@ -863,6 +873,14 @@ public class PAFSSettings extends ScriptableSystem {
         if tdbID == t"Items.PAFS_HeadhunterShard" { prof = gamedataProficiencyType.CoolSkill; skillName = "Headhunter"; xp = 1000; return true; }
 
         return false;
+    }
+
+    public static func GetCWCapacityCap() -> Float {
+        let tdbCap: Float = TDB.GetFloat(t"BaseStats.Humanity.max");
+        if tdbCap > 0.0 {
+            return tdbCap;
+        }
+        return 450.0;
     }
 
     public static func ClampShardsToHeadroom(current: Float, cap: Float, bonusPerShard: Int32, maxQty: Int32) -> Int32 {
@@ -1194,9 +1212,12 @@ protected cb func OnItemAddedToInventory(evt: ref<ItemAddedEvent>) -> Bool {
 
             let settings: ref<PAFSSettings> = PAFSSettings.Get(this.GetGame());
             let bonusPerShard: Float = 5.0;
+            let enforceCap: Bool = true;
             if IsDefined(settings) {
                 bonusPerShard = Cast<Float>(settings.cwCapacityBonus);
+                enforceCap = settings.enforceCWCap;
             }
+            let cwCap: Float = PAFSSettings.GetCWCapacityCap();
 
             let statsSystem: ref<StatsSystem> = GameInstance.GetStatsSystem(this.GetGame());
             let currentCap: Float = 0.0;
@@ -1204,10 +1225,10 @@ protected cb func OnItemAddedToInventory(evt: ref<ItemAddedEvent>) -> Bool {
                 currentCap = statsSystem.GetStatValue(Cast<StatsObjectID>(this.GetEntityID()), gamedataStatType.Humanity);
             }
 
-            if bonusPerShard > 0.0 && currentCap < 450.0 {
+            if bonusPerShard > 0.0 && (!enforceCap || currentCap < cwCap) {
                 let totalBonus: Float = bonusPerShard * Cast<Float>(count);
-                if (currentCap + totalBonus) > 450.0 {
-                    totalBonus = 450.0 - currentCap;
+                if enforceCap && (currentCap + totalBonus) > cwCap {
+                    totalBonus = cwCap - currentCap;
                 }
 
                 let modifier: ref<gameConstantStatModifierData> = new gameConstantStatModifierData();
@@ -1222,16 +1243,16 @@ protected cb func OnItemAddedToInventory(evt: ref<ItemAddedEvent>) -> Bool {
                     shardName = "Cyberware Capacity Shard";
                 }
                 let notification_Message: String = shardName + "\n+" + ToString(bonusInt) + " Cyberware Capacity";
-                if (currentCap + totalBonus) >= 450.0 {
-                    notification_Message = notification_Message + " (Max 450 Reached)";
+                if enforceCap && (currentCap + totalBonus) >= cwCap {
+                    notification_Message = notification_Message + " (Max " + ToString(Cast<Int32>(cwCap)) + " Reached)";
                 }
                 this.SetWarningMessage(notification_Message, SimpleMessageType.Neutral);
-            } else if currentCap >= 450.0 {
+            } else if enforceCap && currentCap >= cwCap {
                 let shardName: String = GetLocalizedTextByKey(TweakDBInterface.GetItemRecord(tdbID).DisplayName());
                 if StrLen(shardName) == 0 {
                     shardName = "Cyberware Capacity Shard";
                 }
-                let notification_Message: String = shardName + "\nMaximum Cyberware Capacity (450) Reached";
+                let notification_Message: String = shardName + "\nMaximum Cyberware Capacity (" + ToString(Cast<Int32>(cwCap)) + ") Reached";
                 this.SetWarningMessage(notification_Message, SimpleMessageType.Neutral);
             }
         }
@@ -1439,10 +1460,13 @@ private func GetMaxQuantity(item: wref<UIInventoryItem>, opt isPlayerItem: Bool,
     let playerID: StatsObjectID = Cast<StatsObjectID>(this.m_player.GetEntityID());
 
     if tdbID == t"Items.PAFS_CyberwareCapacityShard" {
+        if !settings.enforceCWCap {
+            return maxQty;
+        }
         let statsSystem: ref<StatsSystem> = GameInstance.GetStatsSystem(gi);
         if IsDefined(statsSystem) {
             let currentCap: Float = statsSystem.GetStatValue(playerID, gamedataStatType.Humanity);
-            return PAFSSettings.ClampShardsToHeadroom(currentCap, 450.0, settings.cwCapacityBonus, maxQty);
+            return PAFSSettings.ClampShardsToHeadroom(currentCap, PAFSSettings.GetCWCapacityCap(), settings.cwCapacityBonus, maxQty);
         }
         return maxQty;
     }
